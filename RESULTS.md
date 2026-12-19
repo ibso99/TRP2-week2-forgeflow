@@ -1,5 +1,7 @@
 # Results and cost accounting
 
+Run `.venv/bin/python scripts/verify_submission.py` to recompute the three tables from the published CSVs. [Scope and limitations](verification/phase21.md) distinguish delivery receipts from final ticket states.
+
 ## Halden Trail
 
 The [routing change](verification/halden-routing.diff) allowed an unambiguous unused-item refund request to bypass model classification. The goal was to avoid an external call when local checks already resolved the intent. Across the two observed runs, recorded model calls fell from 40 to 10 and tokens fell from 17,022 to 5,768, a 66.1% reduction. Other code changes, failed requests and network conditions also differed. These runs cannot isolate the effect on latency or accuracy.
@@ -11,7 +13,7 @@ The [routing change](verification/halden-routing.diff) allowed an unambiguous un
 
 Among the 38 ticket IDs with a timed delivery in both runs, 32 returned a receipt sooner in Halden 3. The median of the 38 paired reductions was 1,011 ms. Halden 3 deferred 19 of those requests, while Halden 2 marked every initial delivery handled. Receipt time therefore measures how long the caller waited for a response. It cannot establish faster ticket resolution. The [comparison check](verification/evidence-check.txt) also matches all 14 Halden replays to the original version, commit and status.
 
-In Halden 3, TK-122 encountered six unavailable ticket reads. TK-130 reached a failed replacement call after model classification. Neither has a completed delivery row in the retained timeline. The 25 solved states do not establish the client target because the routine subset is unknown. Both runs replayed earlier tickets under their original versions after the change.
+In Halden 3, TK-122 encountered six unavailable ticket reads. TK-130 reached a failed replacement call after model classification. Neither has a completed delivery row in the retained timeline. Of the 38 [final rows](ledger/stages.csv), 19 lack a request ID, including 18 solved and one with a person. The [check](tests/test_phase21.py) leaves those rows unlinked. The 25 solved states do not establish the client target because the routine subset is unknown. Both runs replayed earlier tickets under their original versions after the change.
 
 ## Larkspur Pantry
 

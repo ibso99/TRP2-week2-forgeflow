@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from ..sim.gateway import Fault
 from .rules import Balance, Order, Subscription
+from .schedule import RecordGap
 
 DAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 
@@ -40,6 +41,18 @@ def extract(raw, field):
         if name in data and name in raw and raw[name] != data[name]:
             raise Fault("conflicting_service_record")
     return data
+
+
+def invoice_flag(record):
+    """An invoice needs manual reconciliation before any card or credit action."""
+    for field in ("invoice", "invoice_id", "invoiced", "invoice_number", "invoice_adjustment"):
+        value = record.get(field)
+        if value is not None and value is not False and value != "":
+            return True
+    for field in ("billing", "payment_method", "billing_method"):
+        if "invoice" in str(record.get(field, "")).casefold():
+            return True
+    return False
 
 
 def select_cutoff(raw, week, day):
@@ -93,6 +106,8 @@ def ticket_record(raw):
         if any(type(v) is not type(values[0]) or v != values[0] for v in values):
             raise ValueError("conflicting_ticket")
         ticket[name] = values[0]
+    if invoice_flag(raw) or invoice_flag(ticket):
+        ticket["invoiced"] = True
     result = {"ticket": ticket, "text": raw.get("text")}
     if counter:
         result["count_only"] = True
@@ -174,6 +189,9 @@ class PantryServices:
         if operation in records:
             field, schema = records[operation]
             data = dict(extract(raw, field))
+            if operation in ("orders_get", "payments_get"):
+                if invoice_flag(raw) or invoice_flag(data):
+                    raise RecordGap("invoice_review")
             for name in schema.model_fields:
                 if name == "status" and raw.get("status") == "ok":
                     continue

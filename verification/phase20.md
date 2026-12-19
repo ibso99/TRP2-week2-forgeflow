@@ -19,7 +19,7 @@ The [requirements map](requirements.md) indexes 12 published Halden rules, six o
 
 The verifier also feeds the retained Pantry answers through the [current parser](../src/forgeflow/larkspur/pantry_policy.py) separately for each run. Each yields eight distinct facts. Run 6 has nine answers because Q09 repeats Q01's remedy without giving a numeric price. The €300 inclusive limit is a reference for these three interviews only. The harness derives the limit from the current order's evidence. Replaying the answers alone cannot reconstruct omitted policy pages or the model's historical decisions.
 
-Of 62 entries, 58 cite at least one test. The remaining four concern Halden's client targets, upstream payment test mode, Pantry's success measure and office invoice adjustments. Ask the client to define the denominators, confirm test mode independently and retain manual invoice review. No score, closure rate or policy compliance percentage follows from the map.
+At Phase 20, 58 of 62 entries cited at least one test. [Phase 21](phase21.md) added partial checks for the four remaining entries. They concern Halden's client targets, upstream payment test mode, Pantry's success measure and office invoice adjustments. Ask the client to define the denominators, confirm test mode independently and retain manual invoice review. No score, closure rate or policy compliance percentage follows from the map.
 
 ## What can block release
 

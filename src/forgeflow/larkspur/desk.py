@@ -10,7 +10,7 @@ from ..sim.journal import key
 from .contract import local_time, work_id
 from .mold import fingerprint
 from .records import RecordGap
-from .services import PantryServices
+from .services import PantryServices, invoice_flag
 from .rules import (
     Balance, Cutoff, Order, Policy, Subscription, amendment, compensation, monday, parse,
 )
@@ -142,6 +142,9 @@ class Desk:
         text = ticket_text(raw)
         if ticket["status"] != "open" or ticket["replies"] != [] or not isinstance(text, str):
             self.review(case, "check_ticket")
+            return
+        if invoice_flag(ticket) or re.search(r"\binvoice(?:s|d)?\b|\binvoicing\b", text, re.I):
+            self.review(case, "invoice_review")
             return
         order = await self.read_order(case, ticket, text, now)
         if order.order_id != case["order_id"] or order.customer != ticket["customer"]:
@@ -295,7 +298,11 @@ class Desk:
             self.db.log(self.run, "settlement", cents=case["amount"])
         if case["stage"] == "review":
             self.save(case)
-            if case.get("office"):
+            if case["reason"] == "invoice_review":
+                await self.notify(case, "accounts", "invoice requires manual review")
+                if case.get("office"):
+                    await self.notify(case, "office", case["reason"])
+            elif case.get("office"):
                 await self.notify(case, "office", case["reason"])
                 await self.notify(case, "accounts", "check office billing")
             elif case.get("action") in ("missing", "spoiled"):
@@ -327,6 +334,8 @@ class Desk:
         try:
             raw = await self.svc.call("helpdesk_get_ticket", ticket_id=case["ticket_id"])
             ticket = raw["ticket"]
+            if invoice_flag(ticket):
+                return False
             expected_status = "pending" if case["reply_hashes"] else "open"
             if (not matches(ticket, ticket_id=case["ticket_id"], order_id=case["order_id"],
                             status=expected_status, merged_into=None)
@@ -379,9 +388,12 @@ class Desk:
             return
         stamp = key("pantry", self.run, case["id"], "payment")
         if not self.db.get(self.run, "box_write", stamp):
-            raw = await self.svc.call("payments_get", order_id=case["order_id"])
             try:
+                raw = await self.svc.call("payments_get", order_id=case["order_id"])
                 current = Balance.model_validate(raw).model_dump()
+            except RecordGap as exc:
+                self.review(case, str(exc))
+                return
             except ValidationError:
                 current = None
             if current != case["balance"]:

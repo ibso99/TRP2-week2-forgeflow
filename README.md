@@ -2,7 +2,7 @@
 
 A Python Factory v1 harness for the 10 Academy TRP2 Week 2 simulation. One Relay worker accepts build orders and serves two products in separate modes. Halden Trail handles returns. Larkspur Pantry handles meal complaints, changes to subscription boxes and a weekly packing report.
 
-**Start with [CLAIMS.md](CLAIMS.md)** for the evidence and its limits. [DESIGN.md](DESIGN.md) describes the implementation. [RELEASES.md](RELEASES.md) identifies historical releases. [RESULTS.md](RESULTS.md) explains observed costs, timing and failures. This Phase 20 snapshot includes changes made after the recorded runs. The [order-to-release walkthrough](verification/phase19.md) shows how to trace one synthetic order through the gate, issue, commits and activation. The [discovery map](verification/requirements.md) links requirements to implementation and tests. [Phase 20](verification/phase20.md) describes the independent payment checks and outstanding questions. Older PHASE documents are development notes.
+**Start with [CLAIMS.md](CLAIMS.md)** for the evidence and its limits. [DESIGN.md](DESIGN.md) describes the implementation. [RELEASES.md](RELEASES.md) identifies historical releases. [RESULTS.md](RESULTS.md) explains observed costs, timing and failures. This Phase 21 snapshot includes changes made after the recorded runs. The [order-to-release walkthrough](verification/phase19.md) shows how to trace one synthetic order through the gate, issue, commits and activation. The [discovery map](verification/requirements.md) links requirements to implementation and tests. [Phase 20](verification/phase20.md) describes the independent payment checks and outstanding questions. [Phase 21](verification/phase21.md) explains the invoice hold, test-mode checks and reconciliation of the published tables. Older PHASE documents are development notes.
 
 ## Run offline
 
@@ -22,6 +22,8 @@ bash scripts/check_phase161.sh
 .venv/bin/python tests/rehearse_archive.py
 .venv/bin/python scripts/verify_requirements.py
 .venv/bin/python -m unittest discover -s tests -p 'test_phase20.py' -v
+.venv/bin/python -m unittest discover -s tests -p 'test_phase21.py' -v
+.venv/bin/python scripts/verify_submission.py
 ```
 
 Installation downloads dependencies. The checks use local fixtures, mock providers and loopback servers. The mutation check deliberately changes temporary copies and can take several minutes. For a shorter Pantry demonstration, run these commands in the installed checkout.

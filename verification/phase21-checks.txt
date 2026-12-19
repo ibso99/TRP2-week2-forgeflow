@@ -1,0 +1,126 @@
+Phase 21 | selected local output | overlapping test sets
+Python 3.12.16
+
+$ .venv/bin/python -m unittest discover -s tests
+Ran 438 tests in 88.841s
+
+OK
+
+$ .venv/bin/python -m unittest discover -s tests -p test_phase21.py -v
+test_changed_results (test_phase21.Evidence.test_changed_results) ... ok
+test_duplicate_and_foreign_final (test_phase21.Evidence.test_duplicate_and_foreign_final) ... ok
+test_early_pantry_release (test_phase21.Evidence.test_early_pantry_release) ... ok
+test_halden_final_states (test_phase21.Evidence.test_halden_final_states) ... ok
+test_pantry_receipts_are_not_resolutions (test_phase21.Evidence.test_pantry_receipts_are_not_resolutions) ... ok
+test_register_revision_and_time (test_phase21.Evidence.test_register_revision_and_time) ... ok
+test_invoice_after_approval_request (test_phase21.Invoices.test_invoice_after_approval_request) ... ok
+test_invoice_handoff (test_phase21.Invoices.test_invoice_handoff) ... ok
+test_conflicting_order_mode (test_phase21.PaymentRoute.test_conflicting_order_mode) ... ok
+test_live_arguments_stop_before_call (test_phase21.PaymentRoute.test_live_arguments_stop_before_call) ... ok
+test_simulation_only (test_phase21.PaymentRoute.test_simulation_only) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.131s
+
+OK
+
+$ .venv/bin/python scripts/verify_requirements.py
+pantry-4 | 8 answered questions | 8 distinct facts
+pantry-5 | 8 answered questions | 8 distinct facts
+pantry-6 | 9 answered questions | 8 distinct facts
+Halden | 12 rules | 23 exchanges
+Pantry | 44 topics | 132 decisions | 25 reported | 107 unknown
+62 map rows | 62 with a cited test | 0 without
+Four partial checks cover evidence limits or safeguards. See verification/phase21.md.
+Synthetic archive trace includes the Phase 20 payment check.
+test_defect_overrides_final_sale_and_wear (test_halden_policy.Boundaries.test_defect_overrides_final_sale_and_wear) ... ok
+test_escalations_and_unknowns (test_halden_policy.Boundaries.test_escalations_and_unknowns) ... ok
+test_inclusive_windows (test_halden_policy.Boundaries.test_inclusive_windows) ... ok
+test_kit_rounding_midpoint_and_invalid_shares (test_halden_policy.Boundaries.test_kit_rounding_midpoint_and_invalid_shares) ... ok
+test_merchant_error (test_halden_policy.Boundaries.test_merchant_error) ... ok
+test_per_item_deduction_once_per_return_fee (test_halden_policy.Boundaries.test_per_item_deduction_once_per_return_fee) ... ok
+test_prior_reimbursement_and_no_negative_payments (test_halden_policy.Boundaries.test_prior_reimbursement_and_no_negative_payments) ... ok
+test_strict_approval_thresholds (test_halden_policy.Boundaries.test_strict_approval_thresholds) ... ok
+test_e5_final_sale (test_halden_policy.PublishedCases.test_e5_final_sale) ... ok
+test_e7_gift (test_halden_policy.PublishedCases.test_e7_gift) ... ok
+test_allergen_refusal (test_phase14.Recovery.test_allergen_refusal) ... ok
+test_duplicate_claim_and_threshold (test_phase14.Recovery.test_duplicate_claim_and_threshold) ... ok
+test_exact_cutoff_held_until_clarified (test_phase14.Recovery.test_exact_cutoff_held_until_clarified) ... ok
+test_irish_cutoffs_and_report (test_phase14.Recovery.test_irish_cutoffs_and_report) ... ok
+test_office_requires_both_reviews (test_phase14.Recovery.test_office_requires_both_reviews) ... ok
+test_photo_required_even_if_credit_requested (test_phase14.Recovery.test_photo_required_even_if_credit_requested) ... ok
+test_report_crosses_iso_year (test_phase14.Recovery.test_report_crosses_iso_year) ... ok
+test_mismatches_and_ambiguous_text (test_phase15.Tickets.test_mismatches_and_ambiguous_text) ... ok
+test_missing_webhook_requires_explicit_settlement (test_phase15.Tickets.test_missing_webhook_requires_explicit_settlement) ... ok
+test_no_invented_address (test_phase15.Tickets.test_no_invented_address) ... ok
+test_spoiled_photo_proof (test_phase15.Tickets.test_spoiled_photo_proof) ... ok
+test_swap_and_unsafe_swap (test_phase15.Tickets.test_swap_and_unsafe_swap) ... ok
+test_amount_from_matched_line_and_settlement (test_phase16.CompactOrders.test_amount_from_matched_line_and_settlement) ... ok
+test_past_order_cannot_amend_address (test_phase16.CompactOrders.test_past_order_cannot_amend_address) ... ok
+test_pause_from_verified_subscription (test_phase16.CompactOrders.test_pause_from_verified_subscription) ... ok
+test_wrong_owner_or_currency_or_id (test_phase16.CompactOrders.test_wrong_owner_or_currency_or_id) ... ok
+test_credit_with_and_without_photo (test_phase161.Documented.test_credit_with_and_without_photo) ... ok
+test_no_ambiguous_requests (test_phase161.Documented.test_no_ambiguous_requests) ... ok
+test_skip_and_replay_named_ticket (test_phase161.Documented.test_skip_and_replay_named_ticket) ... ok
+test_unknown_price_handed_off_no_payment (test_phase161.Documented.test_unknown_price_handed_off_no_payment) ... ok
+test_support_signature_and_clause (test_phase20.Controls.test_support_signature_and_clause) ... ok
+test_accounts_channel_mismatch (test_phase20.Workflow.test_accounts_channel_mismatch) ... ok
+test_cancellation_without_authority (test_phase20.Workflow.test_cancellation_without_authority) ... ok
+test_confirmed_skip_notifies_once_without_payment (test_phase20.Workflow.test_confirmed_skip_notifies_once_without_payment) ... ok
+test_held_office_skips_excluded_from_report (test_phase20.Workflow.test_held_office_skips_excluded_from_report) ... ok
+test_office_changes_require_review (test_phase20.Workflow.test_office_changes_require_review) ... ok
+test_office_channel_and_reply (test_phase20.Workflow.test_office_channel_and_reply) ... ok
+test_halden_final_states (test_phase21.Evidence.test_halden_final_states) ... ok
+test_pantry_receipts_are_not_resolutions (test_phase21.Evidence.test_pantry_receipts_are_not_resolutions) ... ok
+test_invoice_handoff (test_phase21.Invoices.test_invoice_handoff) ... ok
+test_simulation_only (test_phase21.PaymentRoute.test_simulation_only) ... ok
+test_e3_boots (test_phase5_examples.Examples.test_e3_boots) ... ok
+test_e6_stove (test_phase5_examples.Examples.test_e6_stove) ... ok
+test_retry_after_last_settlement (test_phase5_examples.Examples.test_retry_after_last_settlement) ... ok
+test_outage_longer_than_six_attempts (test_phase6.Run3Tests.test_outage_longer_than_six_attempts) ... ok
+test_all_writes_need_keys (test_phase7.Offline.test_all_writes_need_keys) ... ok
+test_balance_changed_during_wait (test_phase9.PantryTests.test_balance_changed_during_wait) ... ok
+test_credit_with_consent_only (test_phase9.PantryTests.test_credit_with_consent_only) ... ok
+test_denied_is_terminal (test_phase9.PantryTests.test_denied_is_terminal) ... ok
+test_office (test_phase9.PantryTests.test_office) ... ok
+test_window (test_phase9.PantryTests.test_window) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.433s
+
+OK
+Phase 21 passed. References and cited tests verified. Policy completeness requires review.
+
+$ .venv/bin/python scripts/verify_submission.py
+Exported events accounted for 3084
+7 runs, 7 releases, 3061 stage and event rows
+{'delivery': 499, 'redelivery': 23, 'delivery_failure': 53}
+92 interview rows. Priced model calls total USD 0.000813165
+halden-2 median ms 3507.0 mean ms 5120.73
+halden-2 replays matched 7 initial receipts {'handled': 40}
+halden-3 median ms 2441.5 mean ms 2721.34
+halden-3 replays matched 7 initial receipts {'deferred': 19, 'handled': 19}
+pantry-4 median ms 2319.5 mean ms 2526.76
+pantry-4 replays matched 0 initial receipts {'handled': 168}
+pantry-5 median ms 1975 mean ms 2920.44
+pantry-5 replays matched 9 initial receipts {'deferred': 208, 'handled': 1}
+pantry-6 median ms 3601.5 mean ms 5779.82
+pantry-6 replays matched 0 initial receipts {'deferred': 43, 'handled': 1}
+Matched Halden IDs 38 faster on Halden 3 32 median reduction in receipt time (ms) 1011.0
+Internal checks passed. Coverage and source authenticity require separate review.
+halden-2 | solved states 0 | unlinked finals 0 | routine closure rate unknown
+halden-3 | solved states 25 | unlinked finals 19 | routine closure rate unknown
+pantry-4 | ticket receipts 167 | deferred 0 | reports 1 | resolutions unknown
+pantry-5 | ticket receipts 208 | deferred 208 | reports 1 | resolutions unknown
+pantry-6 | ticket receipts 43 | deferred 43 | reports 1 | resolutions unknown
+Release references, results tables and claims file links verified.
+Review narrative claims, policy coverage and source authenticity separately.
+
+$ .venv/bin/python tests/rehearse_archive.py
+Published example passed the trace checks.
+Phase 19 passed | synthetic Pantry order | gate → issue → Git commit → local release
+Loopback only. No GitHub or Sim Hours requests.
+
+$ .venv/bin/python -I scripts/verify_phase18.py
+Both references and regenerated source hashes agree. No network calls.
+Private receipt not checked.

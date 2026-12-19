@@ -6,7 +6,7 @@ Read the [interviews](../conversations/interviews.csv) together with the [decisi
 
 For Pantry, the source column lists only direct decision references across runs 4, 5 and 6. Join each ID within its run. Q01–Q08 occur in all three, Q09 only in run 6. “none” means no direct source in these decisions. Other answers or policy pages may still inform a default. The text distinguishes these cases. The [defaults](../conversations/README.md) explain the evidence limits. Pantry 1's blank replies provide no authority.
 
-Run `.venv/bin/python scripts/verify_requirements.py` to validate the references and run each distinct cited test once. See [scope and results](phase20.md).
+Run `.venv/bin/python scripts/verify_requirements.py` to validate the references and run each distinct cited test once. See [payment checks](phase20.md) and [the four partial checks](phase21.md).
 
 
 ## Halden Trail
@@ -25,10 +25,10 @@ Run `.venv/bin/python scripts/verify_requirements.py` to validate the references
 | halden | R10 | 572 596 600 | Require approval above $250. The holiday change lowers this to above $150. Equality is exempt. | [policy.py](../src/forgeflow/halden/policy.py) | [Boundaries.test_strict_approval_thresholds](../tests/test_halden_policy.py) |
 | halden | R11 | 578 594 602 | Send safety, legal, dispute and frequent-return cases to a person before deciding money. | [policy.py](../src/forgeflow/halden/policy.py) | [Boundaries.test_escalations_and_unknowns](../tests/test_halden_policy.py) |
 | halden | R12 | none | Use the published list-value share. Round half up to cents so a fractional cent never reaches the payment service. | [policy.py](../src/forgeflow/halden/policy.py) | [Boundaries.test_kit_rounding_midpoint_and_invalid_shares](../tests/test_halden_policy.py) |
-| halden | success | 570 586 | The goal is at least 70% routine closure and no policy-breaking refunds. The routine denominator is unavailable. | - | - |
+| halden | success | 570 586 | The 70% routine closure and zero improper refunds targets remain unverified. Count final states separately from receipts and flag missing IDs. | [verify_submission.py](../scripts/verify_submission.py) | [Evidence.test_halden_final_states](../tests/test_phase21.py) |
 | halden | retry | 576 | Retry transient reads with bounded waits. A persistent outage can still exhaust the budget. | [gateway.py](../src/forgeflow/sim/gateway.py) | [Run3Tests.test_outage_longer_than_six_attempts](../tests/test_phase6.py) |
 | halden | reply | 582 614 | Include the clause and sign as Halden Trail Support. The sample checks formatting only. | [desk.py](../src/forgeflow/halden/desk.py) | [Controls.test_support_signature_and_clause](../tests/test_phase20.py) |
-| halden | test_mode | 584 | Use the exercise services supplied by the world. There is no independent check of the upstream payment environment. | [gateway.py](../src/forgeflow/sim/gateway.py) | - |
+| halden | test_mode | 584 | Restrict the exercise endpoint and reject explicit non-test flags. The endpoint cannot certify the upstream payment system. | [world_access.py](../src/forgeflow/sim/world_access.py) | [PaymentRoute.test_simulation_only](../tests/test_phase21.py) |
 | halden | idempotency | 592 | Require write keys for covered operations so retrying can reuse the same reference. The service must honor it. | [gateway.py](../src/forgeflow/sim/gateway.py) | [Offline.test_all_writes_need_keys](../tests/test_phase7.py) |
 | halden | settlement | 606 | The answer supplied no event contract. Use the adapter contract and require settlement before closure. | [shift.py](../src/forgeflow/sim/shift.py) | [Examples.test_retry_after_last_settlement](../tests/test_phase5_examples.py) |
 
@@ -46,7 +46,7 @@ Run `.venv/bin/python scripts/verify_requirements.py` to validate the references
 | care | multiple | none | Hold ambiguous date or action combinations to avoid silently executing just one request. | [schedule.py](../src/forgeflow/larkspur/schedule.py) | [Documented.test_no_ambiguous_requests](../tests/test_phase161.py) |
 | care | complaint_time | none | The compiler reads a day count from the policy page. Reject claims outside the configured window. The page text is absent from the public export. | [rules.py](../src/forgeflow/larkspur/rules.py) | [PantryTests.test_window](../tests/test_phase9.py) |
 | care | security | none | Reject contradictory or manipulative requests. Customer text cannot set a price. | [language.py](../src/forgeflow/larkspur/language.py) | [Tickets.test_mismatches_and_ambiguous_text](../tests/test_phase15.py) |
-| care | success | none | No measured closure target was retained. Keep deferred receipts separate from verified resolutions. | - | - |
+| care | success | none | No target was retained. Count reports and tickets separately. Without final states, neither handled nor deferred receipts establish resolution. | [verify_submission.py](../scripts/verify_submission.py) | [Evidence.test_pantry_receipts_are_not_resolutions](../tests/test_phase21.py) |
 
 ## Pantry · Kitchen
 
@@ -77,7 +77,7 @@ Run `.venv/bin/python scripts/verify_requirements.py` to validate the references
 | accounts | credit | none | Use Q01 for spoilage. Consent and approval rules for other credits remain unconfirmed. | [rules.py](../src/forgeflow/larkspur/rules.py) | [Documented.test_credit_with_and_without_photo](../tests/test_phase161.py) |
 | accounts | settlement | none | A missing webhook requires matching explicit settlement evidence. A payment request alone is insufficient. | [followup.py](../src/forgeflow/larkspur/followup.py) | [Tickets.test_missing_webhook_requires_explicit_settlement](../tests/test_phase15.py) |
 | accounts | declined | none | Do not pay after rejection. Reject a contradictory replay to prevent approval reversal. | [desk.py](../src/forgeflow/larkspur/desk.py) | [PantryTests.test_denied_is_terminal](../tests/test_phase9.py) |
-| accounts | invoice | none | Invoice adjustments are outside this workflow. Reconcile them manually before changing any balance. | - | - |
+| accounts | invoice | none | A local safeguard holds recognized invoice claims for manual accounts review. No invoice adjustment policy was confirmed. | [services.py](../src/forgeflow/larkspur/services.py) | [Invoices.test_invoice_handoff](../tests/test_phase21.py) |
 | accounts | subscription_money | none | A confirmed skip issues no reimbursement in this test. Ask accounts to resolve the amount and authority. | [desk.py](../src/forgeflow/larkspur/desk.py) | [Workflow.test_confirmed_skip_notifies_once_without_payment](../tests/test_phase20.py) |
 | accounts | amount_basis | Q09 | Only run 6 has Q09. It repeats the remedy without giving a price. Hold unpriced claims instead of dividing the box total. | [records.py](../src/forgeflow/larkspur/records.py) | [Documented.test_unknown_price_handed_off_no_payment](../tests/test_phase161.py) |
 | accounts | approval_request | none | Bind amount, subject and approval ID. Refuse an explicit conflict with the requested channel to prevent misdirected approval. | [desk.py](../src/forgeflow/larkspur/desk.py) | [Workflow.test_accounts_channel_mismatch](../tests/test_phase20.py) |

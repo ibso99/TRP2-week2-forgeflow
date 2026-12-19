@@ -12,7 +12,7 @@ from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
 from .journal import Journal
-from .responses import Fault, access_error, error_code, world_result
+from .responses import Fault, access_error, check_payment_mode, error_code, world_result
 from .retry import Traffic, backoff
 
 WORLD_URL = "https://simhours.10academy.org/api/mcp"
@@ -136,6 +136,8 @@ class Services:
         return resolved
 
     def validate(self, operation: str, **args) -> str:
+        if operation.startswith("payments_"):
+            check_payment_mode(args)
         name = self.resolve(operation)
         schema = self.schemas[name]
         if not Draft202012Validator(schema).is_valid(args):

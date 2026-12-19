@@ -1,4 +1,4 @@
-"""Reconcile the Phase 20 map with retained interviews and run each cited test once."""
+"""Reconcile the discovery map with retained interviews and run each cited test once."""
 
 import csv
 import json
@@ -90,8 +90,8 @@ def references():
         else:
             check(sorted(refs) == sorted(sources[key]), f"wrong question IDs for {key}")
         if code != "-":
-            m = re.fullmatch(r"\[([a-z0-9_]+\.py)\]\(\.\./src/forgeflow/([a-z]+)/\1\)", code)
-            check(m and (ROOT / "src/forgeflow" / m[2] / m[1]).is_file(), f"bad code link for {key}")
+            m = re.fullmatch(r"\[([a-z0-9_]+\.py)\]\(\.\./(src/forgeflow/[a-z]+|scripts)/\1\)", code)
+            check(m and (ROOT / m[2] / m[1]).is_file(), f"bad code link for {key}")
         if test == "-":
             gaps.append(f"{role}/{topic}")
             continue
@@ -105,7 +105,8 @@ def references():
     print(f"Pantry | {len(pantry)} topics | {len(decisions)} decisions | "
           f"{counts['reported']} reported | {counts['unknown']} unknown")
     print(f"{len(seen)} map rows | {len(seen)-len(gaps)} with a cited test | {len(gaps)} without")
-    print("No direct test mapped for", ", ".join(gaps), flush=True)
+    check(not gaps, "Missing test citation for " + ", ".join(gaps))
+    print("Four partial checks cover evidence limits or safeguards. See verification/phase21.md.", flush=True)
     return sorted(tests)
 
 
@@ -124,4 +125,4 @@ if __name__ == "__main__":
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     check(result.wasSuccessful() and not result.skipped and not result.expectedFailures
           and result.testsRun == len(names), "cited checks failed or incomplete")
-    print("Phase 20 passed. References and cited tests verified. Policy completeness requires review.")
+    print("Phase 21 passed. References and cited tests verified. Policy completeness requires review.")

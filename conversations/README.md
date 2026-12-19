@@ -20,4 +20,6 @@ The [decision table](decisions.csv) covers 44 topics per Pantry mold. Runs 4 and
 
 The [published Halden mold](../src/forgeflow/halden/mold.json) separates rule values from implementation assumptions on rounding, prior reimbursements, gift conflicts and holiday bonuses. Where the worked credit example exceeds the remaining paid balance, the issuance check can still block payment. Finance should reconcile that conflict.
 
+For Pantry, no contact confirmed a procedure for invoice adjustments. The current [invoice checks](../verification/phase21.md) send recognized cases to accounts because the card remedy alone cannot settle an invoice. This is a local default.
+
 For Pantry, exact cutoff equality is treated conservatively because the contact described changes after cutoff without authorizing the boundary. Missing customer links, unspecified meal prices, incomplete allergen evidence and unsupported changes prevent automatic execution. These defaults avoid changing another customer's subscription or guessing a payment. An unanswered question is never counted as approval. See [policy compilation](../src/forgeflow/larkspur/pantry_policy.py), [record matching](../src/forgeflow/larkspur/records.py) and [field routing](../src/forgeflow/larkspur/field.py).

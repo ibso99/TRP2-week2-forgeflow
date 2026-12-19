@@ -4,6 +4,7 @@ import re
 from urllib.parse import urlsplit
 
 from .gateway import WORLD_URL, Fault
+from .responses import check_payment_mode
 
 PUBLIC_HOST = urlsplit(WORLD_URL).hostname
 PUBLIC_PATH = urlsplit(WORLD_URL).path
@@ -81,8 +82,11 @@ def world_access(raw: dict, run: str, *, local_origin=None, relay_run=None) -> t
         world[name] = value
     if world["app_token"] == world["factory_token"]:
         raise Fault("identical_world_tokens")
+    check_payment_mode(raw)
     given = raw.get("mcp_url")
     if local_origin:
+        if not re.fullmatch(r"http://(?:127\.0\.0\.1|localhost)(?::[0-9]{1,5})?", local_origin):
+            raise Fault("unexpected_test_origin")
         if given != local_origin + "/mcp":
             raise Fault("unexpected_test_origin")
         return {**world, "mcp_url": given}, "loopback"

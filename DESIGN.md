@@ -20,6 +20,8 @@ The model gets a constrained input and response schema. It has no shell, reposit
 
 The [additional gate](src/forgeflow/sim/payment_checks.py) runs synthetic cases twice through the installed policy functions. A separate [standard-library checker](src/forgeflow/sim/payment_oracle.py) compares the results against expected outcomes before publication. It receives no customer text or credentials. Both programs remain under the same operating system account. [Phase 20](verification/phase20.md) explains the assumptions. During payment, the [Pantry desk](src/forgeflow/larkspur/desk.py) also verifies required approval requests and receipts against the saved case.
 
+[Phase 21](verification/phase21.md) adds two safeguards to the Relay workflow. The worker rejects explicit non-test payment settings and restricts rehearsal origins to loopback. The Pantry adapter checks for invoice markers before normalizing records. Recognized invoice cases go to manual review because the client supplied no adjustment procedure. The [submission verifier](scripts/verify_submission.py) runs offline and has no authority to activate a release.
+
 ## Deployment and traffic
 
 When explicitly configured, [the archive client](src/forgeflow/sim/product_repo.py) checks the account and repository owner, opens or reuses an issue and saves a product module under a run and order digest. The journal pairs local and remote revisions. Without this integration, Pantry uses its local Git commit and Halden uses the harness revision.

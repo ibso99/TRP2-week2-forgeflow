@@ -112,6 +112,15 @@ def _stock_failure(value: Any, *, transport_error: bool) -> bool:
     return False
 
 
+def check_payment_mode(data):
+    """Reject explicit evidence of a non-test payment environment."""
+    if not isinstance(data, dict):
+        return
+    if (data.get("test_mode", True) is not True or data.get("livemode", False) is not False
+            or data.get("payment_mode", "test") not in ("test", "sandbox", "simulation")):
+        raise Fault("unsafe_payment_mode")
+
+
 def world_result(result, operation: str) -> tuple[Any, list[str]]:
     """Return the service value and a safe record of the wrapper names."""
     data = result.structuredContent
@@ -127,6 +136,11 @@ def world_result(result, operation: str) -> tuple[Any, list[str]]:
     fields = FIELDS.get(operation, set())
     for _ in range(8):
         _check(data)
+        if operation.startswith("payments_"):
+            check_payment_mode(data)
+            if isinstance(data, dict):
+                for name in ("order", "payment"):
+                    check_payment_mode(data.get(name))
         if not isinstance(data, dict) or fields.intersection(data):
             break
         keys = [key for key in WRAPPERS if key in data and data[key] is not None]
