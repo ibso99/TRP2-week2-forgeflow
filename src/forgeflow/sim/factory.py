@@ -287,6 +287,7 @@ class Harness:
     async def check_candidate(self, release, build, deadline):
         if self.mode != "halden" and not (self.mode == "larkspur" and self.adapter.external):
             return release
+        from .payment_checks import check_payments
         from .product_repo import release_source
         from .release_gate import examine
 
@@ -294,6 +295,8 @@ class Harness:
         with measured(self.db, run, release.product, "gate", release.commit,
                       order=oid, version=build.version):
             checks = examine(self.mode, self.db, run, build)
+            async with asyncio.timeout_at(deadline):
+                checks.extend(await check_payments(self.mode, self.db, run, build))
             self.db.log(run, "gate_passed", order=oid, checks=checks,
                         version=build.version, commit=release.commit)
         if self.bot is None:

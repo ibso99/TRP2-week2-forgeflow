@@ -340,7 +340,43 @@ class Desk:
         except (KeyError, TypeError, ValueError):
             return False
 
+    def authorized_payment(self, case):
+        """Verify approval receipts against the original policy and saved write requests."""
+        amount, action = case["amount"], case["action"]
+        policy = case["policy"]
+        limit = policy["approval_limit"]
+        if (type(amount) is not int or amount <= 0 or type(limit) is not int
+                or action not in ("missing", "spoiled") or case["remedy"] not in ("refund", "credit")
+                or policy[action] != case["remedy"]):
+            return False
+
+        def approved(step, channel, event, ref):
+            if not ref or not matches(event, decision="approved", amount=amount,
+                                      subject=case["subject"], approval_id=ref):
+                return False
+            stamp = key("pantry", self.run, case["id"], step)
+            saved = self.db.get(self.run, "box_write", stamp, {})
+            request = saved.get("request", {})
+            return (matches(saved.get("receipt"), approval_id=ref)
+                    and request.get("tool") == "teamchat_request_approval"
+                    and matches(request.get("args"), channel=channel, subject=case["subject"],
+                                amount=amount, reason=action))
+
+        if case.get("office") and not approved("office_approval", policy["office"],
+                                               case.get("office_event"), case.get("office_receipt")):
+            return False
+        # The focused Pantry interview specifies a threshold for refunds only.
+        photo_credit = action == "spoiled" and case.get("photo_required") and case["remedy"] == "credit"
+        required = amount > limit or (amount == limit and policy["approve_at_limit"])
+        if required and not photo_credit:
+            return approved("approval", policy["accounts"], case.get("approval_id_event"),
+                            case.get("approval_id"))
+        return True
+
     async def pay(self, case):
+        if not self.authorized_payment(case):
+            self.review(case, "payment_authority_mismatch")
+            return
         stamp = key("pantry", self.run, case["id"], "payment")
         if not self.db.get(self.run, "box_write", stamp):
             raw = await self.svc.call("payments_get", order_id=case["order_id"])
@@ -390,7 +426,9 @@ class Desk:
                 return "deferred"
             if approval:
                 record = await self.svc.call("teamchat_get_approval", approval_id=ref)
-                if not matches(record, **expected):
+                channel = case["policy"]["accounts"]
+                if (not matches(record, **expected) or record.get("channel", channel) != channel
+                        or payload.get("channel", channel) != channel):
                     return "deferred"
                 case.update(stage="pay" if decision == "approved" else "deny")
             else:

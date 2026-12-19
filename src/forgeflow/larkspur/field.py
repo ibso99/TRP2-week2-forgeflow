@@ -186,7 +186,9 @@ class FieldDesk(Desk):
                 or not isinstance(by, str) or by.casefold() not in ("tomas", "tomás")):
             raise Fault("event_mismatch")
         record = await self.svc.call("teamchat_get_approval", approval_id=ref)
-        if not matches(record, **expected) or record.get("channel", "office-orders") != "office-orders":
+        channel = case["policy"]["office"]
+        if (not matches(record, **expected) or record.get("channel", channel) != channel
+                or event.get("channel", channel) != channel):
             return "deferred"
         stage = "approve" if case["accounts_check"] else "pay"
         case.update(office_event=event, office_receipt=ref,
