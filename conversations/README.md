@@ -1,6 +1,8 @@
 # Interview evidence and defaults
 
-[Interview records](interviews.csv) preserve the fictional contacts' answers. Halden identifiers are journal sequence numbers. Pantry identifiers restart at Q01 in each run. The displayed euro sign has been normalized. Pantry 4 and 5 reuse the same first eight exchanges, listed by run. The ninth question in Pantry 6 sought an exact meal price. [Decision records](decisions.csv) cover the 44 Pantry 6 interview topics. Nine have direct responses, while 35 have no clear answer recorded under that topic. The compiler can also use policy pages and statements from other answers.
+The [interview table](interviews.csv) contains 23 recorded Halden exchanges, 25 answered Pantry questions and 44 unconfirmed Pantry 1 questions with blank answers. Halden IDs are event sequence numbers. Pantry IDs restart at Q01 for each run. Join on both run label and ID.
+
+The [decision table](decisions.csv) covers 44 topics per Pantry mold. Runs 4 and 5 each have eight reported topics and 36 unknowns. Run 6 has nine reported topics and 35 unknowns. A reported topic means a contact replied. The compiler still checks whether the answer supports the proposed rule and considers other replies and policy pages.
 
 ## What the interviews established
 

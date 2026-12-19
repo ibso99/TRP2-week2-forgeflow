@@ -1,4 +1,92 @@
 label,role,topic,status,reason,sources
+pantry-4,care,identity,unknown,No clear reply.,[]
+pantry-4,care,duplicates,reported,The care contact answered this specific question.,"[""Q07""]"
+pantry-4,care,claims,unknown,No clear reply.,[]
+pantry-4,care,status,unknown,No clear reply.,[]
+pantry-4,care,reply,reported,The care contact answered this specific question.,"[""Q04""]"
+pantry-4,care,escalation,unknown,No clear reply.,[]
+pantry-4,care,missing_info,unknown,No clear reply.,[]
+pantry-4,care,multiple,unknown,No clear reply.,[]
+pantry-4,care,complaint_time,unknown,No clear reply.,[]
+pantry-4,care,security,unknown,No clear reply.,[]
+pantry-4,care,success,unknown,No clear reply.,[]
+pantry-4,kitchen,cutoff,reported,The kitchen contact answered this specific question.,"[""Q02""]"
+pantry-4,kitchen,allergens,reported,The kitchen contact answered this specific question.,"[""Q08""]"
+pantry-4,kitchen,report,unknown,No clear reply.,[]
+pantry-4,kitchen,skip,unknown,No clear reply.,[]
+pantry-4,kitchen,pause,unknown,No clear reply.,[]
+pantry-4,kitchen,cancel,unknown,No clear reply.,[]
+pantry-4,kitchen,address,unknown,No clear reply.,[]
+pantry-4,kitchen,swap,unknown,No clear reply.,[]
+pantry-4,kitchen,food_safety,unknown,No clear reply.,[]
+pantry-4,kitchen,report_scope,unknown,No clear reply.,[]
+pantry-4,kitchen,report_destination,reported,The kitchen contact answered this specific question.,"[""Q06""]"
+pantry-4,kitchen,late_change,unknown,No clear reply.,[]
+pantry-4,kitchen,notifications,unknown,No clear reply.,[]
+pantry-4,accounts,approval,reported,The accounts contact answered this specific question.,"[""Q05""]"
+pantry-4,accounts,missing_amount,reported,The accounts contact answered this specific question.,"[""Q01""]"
+pantry-4,accounts,spoiled_amount,unknown,No clear reply.,[]
+pantry-4,accounts,balance,unknown,No clear reply.,[]
+pantry-4,accounts,credit,unknown,No clear reply.,[]
+pantry-4,accounts,settlement,unknown,No clear reply.,[]
+pantry-4,accounts,declined,unknown,No clear reply.,[]
+pantry-4,accounts,invoice,unknown,No clear reply.,[]
+pantry-4,accounts,subscription_money,unknown,No clear reply.,[]
+pantry-4,accounts,amount_basis,unknown,No clear reply.,[]
+pantry-4,accounts,approval_request,unknown,No clear reply.,[]
+pantry-4,office,authority,reported,The office contact answered this specific question.,"[""Q03""]"
+pantry-4,office,office_billing,unknown,No clear reply.,[]
+pantry-4,office,office_cutoff,unknown,No clear reply.,[]
+pantry-4,office,office_notify,unknown,No clear reply.,[]
+pantry-4,office,office_subscription,unknown,No clear reply.,[]
+pantry-4,office,office_swap,unknown,No clear reply.,[]
+pantry-4,office,office_address,unknown,No clear reply.,[]
+pantry-4,office,office_report,unknown,No clear reply.,[]
+pantry-4,office,office_reply,unknown,No clear reply.,[]
+pantry-5,care,identity,unknown,No clear reply.,[]
+pantry-5,care,duplicates,reported,The care contact answered this specific question.,"[""Q07""]"
+pantry-5,care,claims,unknown,No clear reply.,[]
+pantry-5,care,status,unknown,No clear reply.,[]
+pantry-5,care,reply,reported,The care contact answered this specific question.,"[""Q04""]"
+pantry-5,care,escalation,unknown,No clear reply.,[]
+pantry-5,care,missing_info,unknown,No clear reply.,[]
+pantry-5,care,multiple,unknown,No clear reply.,[]
+pantry-5,care,complaint_time,unknown,No clear reply.,[]
+pantry-5,care,security,unknown,No clear reply.,[]
+pantry-5,care,success,unknown,No clear reply.,[]
+pantry-5,kitchen,cutoff,reported,The kitchen contact answered this specific question.,"[""Q02""]"
+pantry-5,kitchen,allergens,reported,The kitchen contact answered this specific question.,"[""Q08""]"
+pantry-5,kitchen,report,unknown,No clear reply.,[]
+pantry-5,kitchen,skip,unknown,No clear reply.,[]
+pantry-5,kitchen,pause,unknown,No clear reply.,[]
+pantry-5,kitchen,cancel,unknown,No clear reply.,[]
+pantry-5,kitchen,address,unknown,No clear reply.,[]
+pantry-5,kitchen,swap,unknown,No clear reply.,[]
+pantry-5,kitchen,food_safety,unknown,No clear reply.,[]
+pantry-5,kitchen,report_scope,unknown,No clear reply.,[]
+pantry-5,kitchen,report_destination,reported,The kitchen contact answered this specific question.,"[""Q06""]"
+pantry-5,kitchen,late_change,unknown,No clear reply.,[]
+pantry-5,kitchen,notifications,unknown,No clear reply.,[]
+pantry-5,accounts,approval,reported,The accounts contact answered this specific question.,"[""Q05""]"
+pantry-5,accounts,missing_amount,reported,The accounts contact answered this specific question.,"[""Q01""]"
+pantry-5,accounts,spoiled_amount,unknown,No clear reply.,[]
+pantry-5,accounts,balance,unknown,No clear reply.,[]
+pantry-5,accounts,credit,unknown,No clear reply.,[]
+pantry-5,accounts,settlement,unknown,No clear reply.,[]
+pantry-5,accounts,declined,unknown,No clear reply.,[]
+pantry-5,accounts,invoice,unknown,No clear reply.,[]
+pantry-5,accounts,subscription_money,unknown,No clear reply.,[]
+pantry-5,accounts,amount_basis,unknown,No clear reply.,[]
+pantry-5,accounts,approval_request,unknown,No clear reply.,[]
+pantry-5,office,authority,reported,The office contact answered this specific question.,"[""Q03""]"
+pantry-5,office,office_billing,unknown,No clear reply.,[]
+pantry-5,office,office_cutoff,unknown,No clear reply.,[]
+pantry-5,office,office_notify,unknown,No clear reply.,[]
+pantry-5,office,office_subscription,unknown,No clear reply.,[]
+pantry-5,office,office_swap,unknown,No clear reply.,[]
+pantry-5,office,office_address,unknown,No clear reply.,[]
+pantry-5,office,office_report,unknown,No clear reply.,[]
+pantry-5,office,office_reply,unknown,No clear reply.,[]
 pantry-6,care,identity,unknown,No clear reply.,[]
 pantry-6,care,duplicates,reported,The care contact answered this specific question.,"[""Q07""]"
 pantry-6,care,claims,unknown,No clear reply.,[]

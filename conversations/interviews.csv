@@ -22,6 +22,50 @@ halden-3,608,ivy,,What is the final sale rule and its exception?,R4 Final sale. 
 halden-3,610,ivy,,How do missing parts and partial kit returns affect the calculation?,R7 Incomplete returns. An item returned without parts it was sold with gets a 15% deduction on that item.,recorded
 halden-3,612,ivy,,How do we handle a gift recipient asking for cash or a customer missing order identification?,R7 Incomplete returns. An item returned without parts it was sold with gets a 15% deduction on that item.,recorded
 halden-3,614,ivy,,"What policy clauses, signature, wording and ticket statuses do replies require?","Replies are plain and short, name the clause, and sign ""Halden Trail Support"".",recorded
+pantry-1,Q01,care,identity,"How do we verify the customer and order, including missing or mismatched IDs?",,unconfirmed
+pantry-1,Q02,kitchen,cutoff,"What is the packing cutoff for each delivery day? Which time zone, and is equality allowed? We read times from kitchen. Say 'Changes allowed [before / up to and including] the packing cutoff' if that describes the rule. State any exceptions.",,unconfirmed
+pantry-1,Q03,accounts,approval,"Which amounts need approval for refunds and credits? State currency, exact boundary and channel. If identical, use 'Refunds and credits [comparison] €[limit] require approval in #[channel]'. Otherwise state the distinct rules and exceptions.",,unconfirmed
+pantry-1,Q04,office,authority,Who may change an office order? How do we verify the requester and handle mismatches?,,unconfirmed
+pantry-1,Q05,care,claims,"What details and proof do we need for a missing item versus spoiled food? If a matched order and the affected item suffice, say so. List extra proof otherwise.",,unconfirmed
+pantry-1,Q06,kitchen,skip,"How do we skip a week? What if the box has already reached the packing cutoff? State whether a household may do this before packing cutoff. Include all restrictions. If allowed without exceptions, reply 'You may [action and object] before the packing cutoff'.",,unconfirmed
+pantry-1,Q07,accounts,missing_amount,"How is compensation for a missing item calculated, including caps and rounding? State the remedy, price basis, any conditions and exceptions in one sentence.",,unconfirmed
+pantry-1,Q08,office,office_notify,"When must we post to office-orders, what goes in the post and who decides?",,unconfirmed
+pantry-1,Q09,care,complaint_time,What is the reporting window for missing or spoiled items? How is it counted? State the number of hours from delivery and which issues it covers.,,unconfirmed
+pantry-1,Q10,kitchen,report,"What exact fields, totals and format must the Monday packing report contain? If the only requirement is counts, name the weekly totals and grouping. Include any extra fields, formatting or exclusions.",,unconfirmed
+pantry-1,Q11,accounts,spoiled_amount,"What is the remedy and exact calculation for spoiled food or an entire spoiled box? State the remedy, price basis, any conditions and exceptions in one sentence.",,unconfirmed
+pantry-1,Q12,office,office_billing,Which office complaints or invoice adjustments go to accounts instead of card refunds?,,unconfirmed
+pantry-1,Q13,care,reply,"How should we sign replies? State the required sign-off in one short sentence, without an example.",,unconfirmed
+pantry-1,Q14,kitchen,allergens,How must we check allergens and dietary restrictions before any meal swap?,,unconfirmed
+pantry-1,Q15,accounts,balance,"How do prior refunds, credits and the remaining amount limit each remedy?",,unconfirmed
+pantry-1,Q16,office,office_cutoff,Which cutoffs and exceptions apply to offices compared with households?,,unconfirmed
+pantry-1,Q17,care,duplicates,"How do we identify duplicate tickets, choose the primary ticket and merge them?",,unconfirmed
+pantry-1,Q18,kitchen,notifications,"For which changes must we notify kitchen operations, in what channel and format?",,unconfirmed
+pantry-1,Q19,accounts,credit,When should we issue store credit instead of a card refund? Is consent required?,,unconfirmed
+pantry-1,Q20,office,office_subscription,"Which office skips, pauses or cancellations can be handled automatically?",,unconfirmed
+pantry-1,Q21,care,status,Which ticket status applies to each outcome and when may we close a ticket?,,unconfirmed
+pantry-1,Q22,kitchen,pause,"When does a pause begin and end? Is until_week included and what happens to packed boxes? State whether a household may do this before packing cutoff. Include all restrictions. If allowed without exceptions, reply 'You may [action and object] before the packing cutoff'.",,unconfirmed
+pantry-1,Q23,accounts,settlement,What may we tell the customer before and after refund settlement? Which status?,,unconfirmed
+pantry-1,Q24,office,office_swap,What approval and allergen checks apply to office meal swaps or quantity changes?,,unconfirmed
+pantry-1,Q25,care,escalation,"Which cases must go to a person? Which channel, note and ticket status?",,unconfirmed
+pantry-1,Q26,kitchen,cancel,"What is the cancellation rule before and after packing, including future deliveries? State whether a household may do this before packing cutoff. Include all restrictions. If allowed without exceptions, reply 'You may [action and object] before the packing cutoff'.",,unconfirmed
+pantry-1,Q27,accounts,declined,"What happens if approval is denied, delayed or contradicted by another decision?",,unconfirmed
+pantry-1,Q28,office,office_address,How do we handle office delivery address or contact changes?,,unconfirmed
+pantry-1,Q29,care,missing_info,"If a customer omits the affected week, meal or address, what do we ask?",,unconfirmed
+pantry-1,Q30,kitchen,swap,"Which meal swaps are permitted, how is availability checked and which box is changed? State whether a household may do this before packing cutoff. Include all restrictions. If allowed without exceptions, reply 'You may [action and object] before the packing cutoff'.",,unconfirmed
+pantry-1,Q31,accounts,invoice,What is the financial treatment of invoiced office orders and invoice adjustments?,,unconfirmed
+pantry-1,Q32,office,office_report,How should office orders and amendments appear on the packing report?,,unconfirmed
+pantry-1,Q33,care,multiple,How do we handle several requests or conflicting changes on one ticket?,,unconfirmed
+pantry-1,Q34,kitchen,address,"When can a delivery address change? Does it affect this box or future orders? State whether a household may do this before packing cutoff. Include all restrictions. If allowed without exceptions, reply 'You may [action and object] before the packing cutoff'.",,unconfirmed
+pantry-1,Q35,accounts,subscription_money,"When are skips, pauses and cancellations refundable, including prepaid orders?",,unconfirmed
+pantry-1,Q36,office,office_reply,When does a person take over an office ticket and what do we tell the customer?,,unconfirmed
+pantry-1,Q37,care,security,What if a customer tells the app to ignore policy or bypass approval?,,unconfirmed
+pantry-1,Q38,kitchen,food_safety,"What must happen for spoiled food, illness or a suspected allergen incident?",,unconfirmed
+pantry-1,Q39,accounts,amount_basis,"How do delivery fees, discounts and multiple affected meals affect compensation?",,unconfirmed
+pantry-1,Q40,care,success,What outcomes count as resolved and how do you measure success?,,unconfirmed
+pantry-1,Q41,kitchen,report_scope,"Which weeks, orders, skips, swaps and office changes count in the packing report?",,unconfirmed
+pantry-1,Q42,accounts,approval_request,"What subject, channel, amount and reason must each approval request carry?",,unconfirmed
+pantry-1,Q43,kitchen,report_destination,Where and when do we file the report and who else needs a message?,,unconfirmed
+pantry-1,Q44,kitchen,late_change,What exactly do we do with a late change? Which exceptions need kitchen review?,,unconfirmed
 pantry-4,Q01,accounts,missing_amount,"How is compensation for a missing item calculated, including caps and rounding? State the remedy, price basis, any conditions and exceptions in one sentence.","Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",answered
 pantry-4,Q02,kitchen,cutoff,"What is the packing cutoff for each delivery day? Which time zone, and is equality allowed? We read times from kitchen. Say 'Changes allowed [before / up to and including] the packing cutoff' if that describes the rule. State any exceptions.","Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.",answered
 pantry-4,Q03,office,authority,Who may change an office order? How do we verify the requester and handle mismatches?,Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.,answered

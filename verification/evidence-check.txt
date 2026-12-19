@@ -1,7 +1,16 @@
-7 runs, 7 releases, 696 stage and event rows
-{'delivery': 126, 'redelivery': 15, 'delivery_failure': 46}
-48 interview rows. Priced model calls total USD 0.000813165
+Exported events accounted for 3084
+7 runs, 7 releases, 3061 stage and event rows
+{'delivery': 499, 'redelivery': 23, 'delivery_failure': 53}
+92 interview rows. Priced model calls total USD 0.000813165
+halden-2 median ms 3507.0 mean ms 5120.73
 halden-2 replays matched 7 initial receipts {'handled': 40}
+halden-3 median ms 2441.5 mean ms 2721.34
 halden-3 replays matched 7 initial receipts {'deferred': 19, 'handled': 19}
+pantry-4 median ms 2319.5 mean ms 2526.76
+pantry-4 replays matched 0 initial receipts {'handled': 168}
+pantry-5 median ms 1975 mean ms 2920.44
+pantry-5 replays matched 9 initial receipts {'deferred': 208, 'handled': 1}
+pantry-6 median ms 3601.5 mean ms 5779.82
+pantry-6 replays matched 0 initial receipts {'deferred': 43, 'handled': 1}
 Matched Halden IDs 38 faster on Halden 3 32 median reduction in receipt time (ms) 1011.0
 Internal checks passed. Coverage and source authenticity require separate review.

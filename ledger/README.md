@@ -1,25 +1,31 @@
 # Reading the evidence
 
-The snapshot was taken on 19 December 2026 at 18:19:04 UTC. These tables are a selected reconstruction. The source pasted into chat was truncated in the middle. Halden 3 also has a separate exported timeline. The public tables transcribe or project selected fields from those records. They are not an original database dump. Full historical logs and product repositories are unavailable here.
+The collector took a snapshot on 19 December 2026 at 18:19:04 UTC. [Coverage](coverage.csv) reconciles all 3,084 exported events. The ledger contains 3,061 events. The other 23 are Halden conversations indexed by sequence number in [interviews](../conversations/interviews.csv). The same file contains 69 Pantry questions from saved state. The 132 [topic decisions](../conversations/decisions.csv) also come from saved state. State records are counted separately from events.
+
+The private source file is 838,911 bytes. Its SHA-256 digest is `243138c070ead497459e5e9e1c6b4ee41914fc494f815f33860429ec5b31f3c4`. The collector selects seven run IDs and a subset of fields. Gaps in sequence numbers can reflect omitted event types. No credential, raw database or private download link is needed to inspect the tables.
 
 - [Runs](runs.csv) maps labels to exercise IDs. Counts refer to rows retained in these tables. Empty cells indicate unavailable or inapplicable values. A zero count can mean no matching event was retained.
 - [Stages](stages.csv) contains one row per selected event. Join on label and sequence. A service or model call can occur inside a delivery or build. Do not sum nested rows as elapsed wall time. Model rows include only observed token and cost fields. Release and build failure durations run from the matching order validation, rounded to milliseconds. Pantry 5's recovery lacks a separate validation timestamp.
 - [Stage totals](totals.csv) reports how many rows actually have timings and prices. Missing amounts are excluded. For calls made concurrently, the sum is cumulative call time.
 - [Releases](releases.csv) gives the full revision at activation. Contextual commits for related rows come from the corresponding release, including the first candidate for pre-release calls. They do not prove the intermediate step generated a new commit. A failed build has no assigned revision. The historical logs combine multiple stages and lack some timings.
-- [Requests](../deliveries/requests.csv) records the observed version and delivery status. Real UTC time and simulated time are separate. A redelivery preserves the first decision's version. A failure without an identifier remains unlinked. Deferred means further work was outstanding.
+- [Requests](../deliveries/requests.csv) records the observed version and delivery status. Real UTC time and simulated time are separate. All 23 redeliveries match the original version and receipt status. A failure without an identifier remains unlinked. Deferred means further work was outstanding.
 
-## Coverage by run
+## How to count requests
 
-| Run | Included records | Missing or limited evidence |
-|---|---|---|
-| Halden 2 | Two releases, 40 delivery and model pairs, final states, seven repeats, factory calls and selected retries | Most application calls and provider charges |
-| Halden 3 | Separate exported timeline, interviews, both releases, 38 timed deliveries and seven repeats | Two ticket IDs have service events without delivery receipts. Some final states lack joined ticket IDs. |
-| Pantry 1 and 2 | Order and build failure times | No release or delivery receipts in the selected records |
-| Pantry 4 and 5 | Discovery, review cost, release, two delivery examples per run and selected failures or repeats | The middle of the shared export was cut off. Service, queue and delivery coverage is incomplete. |
-| Pantry 6 | Review, release, 44 timed receipts, 46 failure events and selected service calls around retries and recovery | Incomplete service and queue history. No reliable mapping of the 46 failure events to specific tickets. |
+| Run | Timed receipts | Replays | Failure events | Interpretation |
+|---|---:|---:|---:|---|
+| Halden 2 | 40 | 7 | 0 | 39 handoffs and one request for information |
+| Halden 3 | 38 | 7 | 0 | TK-122 and TK-130 have failed service calls without a delivery or a delivery_failure event |
+| Pantry 1 and 2 | 0 | 0 | 0 | Both builds failed before release |
+| Pantry 4 | 168 | 0 | 3 | All three failures have request IDs |
+| Pantry 5 | 209 | 9 | 4 | All four failures lack request IDs |
+| Pantry 6 | 44 | 0 | 46 | All 46 failures lack request IDs |
+| Total | 499 | 23 | 53 | 575 event rows, including repeats and unlinked failures |
 
-## Verification and reconstruction
+Each Pantry run that reached release includes one packing report in its timed receipts. The 224 queue entries and 81 retries are separate events. Counting them again as deliveries would inflate the total. No Pantry final status can be inferred from a successful status call alone.
 
-Run `.venv/bin/python scripts/verify_evidence.py` from the project root. It checks the published tables against each other. It cannot recover missing events or prove the original service accepted every request.
+## Reproduce the checks
 
-For a private, complete local journal, use `scripts/phase17_evidence.py` from the original checkout. Review the exported JSON privately before using `scripts/build_evidence.py INPUT.json NEW_DIRECTORY`. The projector writes new CSVs only. Inspect the output for sensitive values, check the coverage and update the narrative before publishing. The dated exercise IDs are explicit in the collector. The private export is excluded from Git.
+Run `python3 scripts/verify_evidence.py` from the repository or extracted attachment. The check validates the joins, event counts, timings, costs and replay outcomes. A reviewer who holds the original private JSON can also run `python3 scripts/verify_evidence.py --snapshot /path/to/ForgeFlow-Run-Evidence.json` to regenerate the eight CSVs in a temporary directory and compare their bytes. A later export may have a different timestamp or additional events.
+
+The [collector](../scripts/phase17_evidence.py) reads the original local journal. The [projector](../scripts/build_evidence.py) creates a fresh set of CSVs. Review any new export privately before publication.

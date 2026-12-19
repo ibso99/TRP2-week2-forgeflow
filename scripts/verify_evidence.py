@@ -1,5 +1,6 @@
 """Check the published tables without a database, credentials or network."""
 
+import argparse
 import csv
 import json
 import re
@@ -8,6 +9,7 @@ from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 from statistics import median
+from tempfile import TemporaryDirectory
 
 from phase17_evidence import RUNS
 
@@ -24,7 +26,26 @@ def check(ok, message):
         raise ValueError(message)
 
 
+def compare_snapshot(path):
+    from build_evidence import project
+
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        project(json.loads(path.read_text(encoding="utf-8")), root)
+        files = sorted(root.rglob("*.csv"))
+        for file in files:
+            rel = file.relative_to(root)
+            check(file.read_bytes() == (ROOT / rel).read_bytes(), f"snapshot mismatch in {rel}")
+        print(f"Matched {len(files)} CSV files against the private snapshot.")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--snapshot", type=Path, help="Optional private collector JSON for a local comparison")
+    args = parser.parse_args()
+    if args.snapshot:
+        compare_snapshot(args.snapshot)
+    coverage = read("ledger/coverage.csv")
     stages = read("ledger/stages.csv")
     runs = read("ledger/runs.csv")
     releases = read("ledger/releases.csv")
@@ -62,6 +83,8 @@ def main():
     for r in totals:
         group = [s for s in stages if (s["label"], s["stage"]) == (r["label"], r["stage"])]
         check(len(group) == int(r["rows"]), "stage count mismatch")
+        tokens = [int(s["tokens"]) for s in group if s["tokens"]]
+        check(str(sum(tokens) if tokens else "") == r["tokens"], "stage token mismatch")
         for field, count, total in [("elapsed_ms", "timed", "ms_sum"), ("cost_usd", "priced", "usd_sum")]:
             values = [Decimal(s[field]) for s in group if s[field]]
             check(len(values) == int(r[count]) and (sum(values) == Decimal(r[total]) if values else not r[total]),
@@ -83,13 +106,25 @@ def main():
     check(len(ids) == len(questions), "duplicate question ID")
     for d in decisions:
         check(all((d["label"], i) in ids for i in json.loads(d["sources"])), "missing question")
+    check(len(coverage) == len(RUNS) and {x["label"] for x in coverage} == set(RUNS), "missing run")
+    for c in coverage:
+        label = c["label"]
+        ledger = {int(x["seq"]) for x in stages if x["label"] == label}
+        interviews = [x for x in questions if x["label"] == label]
+        conversations = {int(x["id"]) for x in interviews if x["id"].isdigit()}
+        check(len(ledger) == int(c["ledger_rows"]) and len(conversations) == int(c["conversation_events"]),
+              "event count mismatch")
+        check(len(ledger | conversations) == int(c["events"]), "missing or repeated source event")
+        check(len(interviews) - len(conversations) == int(c["saved_questions"]), "missing questions")
+        check(sum(x["label"] == label for x in decisions) == int(c["decisions"]), "missing decisions")
+    print("Exported events accounted for", sum(int(c["events"]) for c in coverage))
     print(f"{len(runs)} runs, {len(releases)} releases, {len(stages)} stage and event rows")
     print(dict(Counter(r["kind"] for r in requests)))
     print(f"{len(questions)} interview rows. Priced model calls total USD",
           sum(Decimal(r["observed_usd"]) for r in runs if r["observed_usd"]))
     # Compare receipt times only for the same ticket IDs across the two runs.
     paired = []
-    for label in ("halden-2", "halden-3"):
+    for label in RUNS:
         rows = [r for r in requests if r["label"] == label]
         original = {r["request_id"]: r for r in rows if r["kind"] == "delivery"}
         check(len(original) == sum(r["kind"] == "delivery" for r in rows), "duplicate delivery")
@@ -98,7 +133,12 @@ def main():
             prior = original[r["request_id"].removeprefix("again-")]
             check(all(prior[k] == r[k] for k in ("version", "outcome", "commit")),
                   "replay differs from first receipt")
-        paired.append({k: int(r["elapsed_ms"]) for k, r in original.items() if r["elapsed_ms"]})
+        if label.startswith("halden-"):
+            paired.append({k: int(r["elapsed_ms"]) for k, r in original.items() if r["elapsed_ms"]})
+        if not original:
+            continue
+        times = [int(r["elapsed_ms"]) for r in original.values() if r["elapsed_ms"]]
+        print(label, "median ms", median(times), "mean ms", round(sum(times) / len(times), 2))
         print(label, "replays matched", len(repeats), "initial receipts",
               dict(Counter(r["outcome"] for r in original.values())))
     before, after = paired

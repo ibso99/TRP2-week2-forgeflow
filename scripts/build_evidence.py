@@ -32,6 +32,7 @@ def duration(first, last):
 
 def project(raw, dest):
     ledger, deliveries, releases, totals, qa, decisions, metrics = [], [], [], [], [], [], []
+    coverage = []
     for label, run in raw["runs"].items():
         if run["run"] != RUNS[label]:
             raise ValueError("Unexpected run")
@@ -48,7 +49,7 @@ def project(raw, dest):
             version = d.get("served_by_version", d.get("version", current))
             commit = releases_by_version.get(version, first)
             entry = dict(label=label, product=product, seq=seq, at_utc=at, harness="ForgeFlow",
-                         request_id=rid, version=version, commit=commit, stage=kind,
+                         request_id=rid, version=version, commit=commit, stage=kind, attempt=d.get("attempt", ""),
                          model="", tokens="", cost_usd="", elapsed_ms=d.get("elapsed_ms", ""),
                          outcome=d.get("status", d.get("code", "")), detail="")
             if kind == "order_validated":
@@ -99,6 +100,10 @@ def project(raw, dest):
         for d in run["decisions"]:
             decisions.append(dict(label=label, **select(d, "role topic status reason sources")))
         items = [row for row in ledger if row["label"] == label]
+        conversations = sum(e["kind"] == "conversation" for e in rows)
+        coverage.append(dict(label=label, events=len(rows), ledger_rows=len(items),
+                             conversation_events=conversations, saved_questions=len(run["questions"]),
+                             decisions=len(run["decisions"])))
         calls = [row for row in items if row["model"] and row["detail"] != "instrumented"]
         elapsed = [row["elapsed_ms"] for row in items if row["stage"] == "delivery" and row["elapsed_ms"] != ""]
         costs = [Decimal(str(row["cost_usd"])) for row in calls if row["cost_usd"] not in ("", None)]
@@ -113,12 +118,15 @@ def project(raw, dest):
             sample = [row for row in items if row["stage"] == stage]
             times = [r["elapsed_ms"] for r in sample if r["elapsed_ms"] not in ("", None)]
             priced = [Decimal(str(r["cost_usd"])) for r in sample if r["cost_usd"] not in ("", None)]
+            token_counts = [r["tokens"] for r in sample if r["tokens"] not in ("", None)]
             metrics.append(dict(label=label, stage=stage, rows=len(sample), timed=len(times),
+                                tokens=sum(token_counts) if token_counts else "",
                                 ms_sum=sum(times) if times else "", priced=len(priced),
                                 usd_sum=sum(priced) if priced else ""))
-    csv_file(dest/"ledger/stages.csv", "label product seq at_utc stage harness model tokens cost_usd elapsed_ms outcome commit version request_id detail", ledger)
+    csv_file(dest/"ledger/coverage.csv", "label events ledger_rows conversation_events saved_questions decisions", coverage)
+    csv_file(dest/"ledger/stages.csv", "label product seq at_utc stage harness model tokens cost_usd elapsed_ms outcome commit version request_id attempt detail", ledger)
     csv_file(dest/"ledger/runs.csv", "label run snapshot_utc model_rows tokens priced_rows observed_usd timed_deliveries delivery_ms replays failures box_case ticket_failed pantry_queue", totals)
-    csv_file(dest/"ledger/totals.csv", "label stage rows timed ms_sum priced usd_sum", metrics)
+    csv_file(dest/"ledger/totals.csv", "label stage rows timed ms_sum tokens priced usd_sum", metrics)
     csv_file(dest/"ledger/releases.csv", "label run seq at_utc product order operation version commit proof virtual_now", releases)
     csv_file(dest/"deliveries/requests.csv", "label seq at_utc kind request_id version outcome elapsed_ms commit virtual_now", deliveries)
     csv_file(dest/"conversations/interviews.csv", "label id role topic question answer status", qa)
