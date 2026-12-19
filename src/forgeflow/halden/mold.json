@@ -1,0 +1,44 @@
+{
+  "client": "Halden Trail",
+  "source": "TRP2 Week 2 published worked example and change order. Interview evidence is recorded separately.",
+  "goals": {"routine_closure_fraction": 0.70, "policy_breaches": 0},
+  "rules": {
+    "R1": "Unused and original. Count delivery as day zero.",
+    "R2": "Offer credit or exchange within the late window.",
+    "R3": "Cover normal-use defects through the first anniversary. Replace first.",
+    "R4": "Exclude final sales unless a covered defect applies.",
+    "R5": "One label fee per return. Merchant faults get free labels and shipping back.",
+    "R6": "Limit item benefits to paid amounts after prior reimbursements.",
+    "R7": "Deduct for missing parts on the affected item.",
+    "R8": "Gift recipients get store credit only.",
+    "R9": "Request identification if no order number or matching email is available.",
+    "R10": "Strictly above the limit requires approval in #refund-approvals.",
+    "R11": "Escalate safety, legal, disputed payment and frequent-return cases.",
+    "R12": "Prorate kit price by the returned part's share of total list value."
+  },
+  "defaults": {
+    "rounding": "Round each line and final promotion half up to cents to avoid fractional cents.",
+    "bonus": "Treat the bonus as separate promotional value after capping base credit. E3 requires $167.20 on a $160 purchase. Confirm with finance before live use.",
+    "dates": "Use the calendar date in the supplied virtual timestamp. Clamp a leap-day anniversary to February 28.",
+    "mixed": "Escalate mixed eligibility and conflicting outcomes. A single ticket cannot represent separate customer choices safely.",
+    "defect": "Treat damage on arrival as a defect per E4. Confirm the defect occurred in normal use upstream.",
+    "gift": "Prioritize the credit-only rule for gift recipients. Escalate conflicting gift and replacement requests.",
+    "change": "Use the new rules for tickets opened at or after activation. Preserve the original decision for pending approvals.",
+    "prior": "Deduct earlier reimbursements from remaining paid value. Charge one label fee on this return. Track original shipping separately."
+  },
+  "settings": {
+    "refund_days": 30,
+    "late_days": 60,
+    "label_cents": 800,
+    "missing_percent": 15,
+    "return_limit_90d": 3,
+    "approval_cents": 25000,
+    "holiday": {
+      "start_mmdd": 1115,
+      "end_mmdd": 1231,
+      "refund_days": 45,
+      "credit_bonus_percent": 10,
+      "approval_cents": 15000
+    }
+  }
+}

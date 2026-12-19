@@ -1,0 +1,46 @@
+Offline verification · 19 December 2026
+Python 3.12.16
+bash scripts/check_phase161.sh
+No broken requirements found.
+Pantry review passed | synthetic interview | 7 expected actions | no Sim Hours
+test_boundary_mutation_blocks_candidate (test_phase17.ProductChecks.test_boundary_mutation_blocks_candidate) ... ok
+test_halden_gate_then_archive (test_phase17.ProductChecks.test_halden_gate_then_archive) ... ok
+test_meter_does_not_double_count_or_invent_spend (test_phase17.ProductChecks.test_meter_does_not_double_count_or_invent_spend) ... ok
+test_private_repo_issue_commit_and_retry (test_phase17.ProductChecks.test_private_repo_issue_commit_and_retry) ... ok
+test_refuse_public_repository (test_phase17.ProductChecks.test_refuse_public_repository) ... ok
+test_wrong_bot_stops_before_creation (test_phase17.ProductChecks.test_wrong_bot_stops_before_creation) ... ok
+Ran 403 tests in 88.065s
+OK
+Ran 1 test in 7.951s
+OK
+Pantry Relay passed | 2 versions | 2 refunds | 1 report | 0 duplicate effects
+Field rehearsal passed | model stub | local services | no external run
+Pantry review passed | synthetic interview | 4 expected actions | no Sim Hours
+Pantry review passed | synthetic interview | 7 expected actions | no Sim Hours
+Ran 1 test in 9.673s
+OK
+Pantry Relay passed | 2 versions | 2 refunds | 1 report | 0 duplicate effects
+Ran 1 test in 0.272s
+OK
+Compact replay | 209 synthetic tickets + 209 repeats | no extra writes
+Ran 1 test in 0.616s
+OK
+Support replay | synthetic | 80 skips, 60 pauses, 30 settled refunds, 39 held as intended | 209 repeats, no extra writes
+tests/rehearse.py • synthetic Halden shift
+Ran 1 test in 26.811s
+OK
+  "tickets": 40,
+    "solved": 24,
+    "with_person": 12,
+    "waiting_on_customer": 4
+  "deliveries": 40,
+  "replays_with_new_ids": 4,
+forgeflow.larkspur.build_demo and forgeflow.larkspur.examiner • synthetic only
+SYNTHETIC BUILDS | Offline only
+Incomplete discovery blocked before generation.
+Version 1.0.0 | €10.00 → settling | refunds 1 | 3b9843d6
+Version 1.1.0 | €10.00 → waiting | refunds 0 | 7984ca07
+Build replay passed | 2 versions | Live release blocked
+Independent rehearsal passed | 2 versions | 6 boundaries | 12 changed claims held
+Version switch and kitchen checks passed | Live release blocked
+scripts/mutation_check.py • see phase17-mutations.json for the failed assertions in faulty copies

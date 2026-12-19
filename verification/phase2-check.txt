@@ -1,0 +1,66 @@
+Phase 2 local regression and CLI smoke check
+CPython 3.12.16, Linux, local SQLite and loopback HTTP.
+Ran scripts/check.sh with installed dependencies and offline pip, without build isolation.
+No Docker build, real-world API or graded run is represented by this output.
+
+No broken requirements found.
+test_async_duplicate_order_and_separate_tokens (test_contract.ContractTests.test_async_duplicate_order_and_separate_tokens) ... ok
+test_failed_change_restores_previous_route (test_contract.ContractTests.test_failed_change_restores_previous_route) ... ok
+test_signature_failures_and_health (test_contract.ContractTests.test_signature_failures_and_health) ... ok
+test_signed_handshake_and_shapes (test_contract.ContractTests.test_signed_handshake_and_shapes) ... ok
+test_untrusted_world_and_unknown_product (test_contract.ContractTests.test_untrusted_world_and_unknown_product) ... ok
+test_version_switch_replay_and_persistence (test_contract.ContractTests.test_version_switch_replay_and_persistence) ... ok
+test_signed_ticket_change_and_approval (test_contract.LocalHaldenTests.test_signed_ticket_change_and_approval) ... ok
+test_denied_then_contradictory_event (test_halden_desk.Shift.test_denied_then_contradictory_event) ... ok
+test_e2_approval_after_policy_switch (test_halden_desk.Shift.test_e2_approval_after_policy_switch) ... ok
+test_future_ticket_rejected (test_halden_desk.Shift.test_future_ticket_rejected) ... ok
+test_missing_id_then_customer_supplies_order (test_halden_desk.Shift.test_missing_id_then_customer_supplies_order) ... ok
+test_new_ids_and_concurrent_duplicate_events (test_halden_desk.Shift.test_new_ids_and_concurrent_duplicate_events) ... ok
+test_no_automatic_money_on_offer_or_handoff (test_halden_desk.Shift.test_no_automatic_money_on_offer_or_handoff) ... ok
+test_offer_followup_keeps_policy_and_rejects_changed_price (test_halden_desk.Shift.test_offer_followup_keeps_policy_and_rejects_changed_price) ... ok
+test_overlapping_claims (test_halden_desk.Shift.test_overlapping_claims) ... ok
+test_shipping_is_returned_once (test_halden_desk.Shift.test_shipping_is_returned_once) ... ok
+test_ticket_time_and_request_replay (test_halden_desk.Shift.test_ticket_time_and_request_replay) ... ok
+test_unknown_approval (test_halden_desk.Shift.test_unknown_approval) ... ok
+test_bad_inputs (test_halden_policy.Boundaries.test_bad_inputs) ... ok
+test_defect_overrides_final_sale_and_wear (test_halden_policy.Boundaries.test_defect_overrides_final_sale_and_wear) ... ok
+test_escalations_and_unknowns (test_halden_policy.Boundaries.test_escalations_and_unknowns) ... ok
+test_holiday_delivery_boundaries (test_halden_policy.Boundaries.test_holiday_delivery_boundaries) ... ok
+test_holiday_offer_and_accepted_credit (test_halden_policy.Boundaries.test_holiday_offer_and_accepted_credit) ... ok
+test_inclusive_windows (test_halden_policy.Boundaries.test_inclusive_windows) ... ok
+test_kit_rounding_midpoint_and_invalid_shares (test_halden_policy.Boundaries.test_kit_rounding_midpoint_and_invalid_shares) ... ok
+test_merchant_error (test_halden_policy.Boundaries.test_merchant_error) ... ok
+test_per_item_deduction_once_per_return_fee (test_halden_policy.Boundaries.test_per_item_deduction_once_per_return_fee) ... ok
+test_prior_reimbursement_and_no_negative_payments (test_halden_policy.Boundaries.test_prior_reimbursement_and_no_negative_payments) ... ok
+test_strict_approval_thresholds (test_halden_policy.Boundaries.test_strict_approval_thresholds) ... ok
+test_untrusted_text_cannot_modify_policy (test_halden_policy.Boundaries.test_untrusted_text_cannot_modify_policy) ... ok
+test_e10_frequent_returns (test_halden_policy.PublishedCases.test_e10_frequent_returns) ... ok
+test_e1_jacket (test_halden_policy.PublishedCases.test_e1_jacket) ... ok
+test_e2_tent (test_halden_policy.PublishedCases.test_e2_tent) ... ok
+test_e3_boots (test_halden_policy.PublishedCases.test_e3_boots) ... ok
+test_e4_damaged_headlamp (test_halden_policy.PublishedCases.test_e4_damaged_headlamp) ... ok
+test_e5_final_sale (test_halden_policy.PublishedCases.test_e5_final_sale) ... ok
+test_e6_no_identification (test_halden_policy.PublishedCases.test_e6_no_identification) ... ok
+test_e7_gift (test_halden_policy.PublishedCases.test_e7_gift) ... ok
+test_e8_injury (test_halden_policy.PublishedCases.test_e8_injury) ... ok
+test_e9_kit (test_halden_policy.PublishedCases.test_e9_kit) ... ok
+test_default_mode_cannot_start_shift (test_settings.RegistrationTests.test_default_mode_cannot_start_shift) ... ok
+test_discovery_aliases (test_settings.SettingsTests.test_discovery_aliases) ... ok
+test_fail_closed_without_settings (test_settings.SettingsTests.test_fail_closed_without_settings) ... ok
+test_only_explicit_https_hosts (test_settings.SettingsTests.test_only_explicit_https_hosts) ... ok
+test_recover_interrupted_activation (test_settings.SettingsTests.test_recover_interrupted_activation) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 7.520s
+
+OK
+INFO:     Started server process [113]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:42015 (Press CTRL+C to quit)
+ForgeFlow 0.2.0 | Factory 1 | four tools available
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [113]
+Local smoke test passed. No Sim Hours run started.

@@ -1,0 +1,25 @@
+# Design and operating boundaries
+
+## Intake
+
+[relay.py](src/forgeflow/sim/relay.py) receives Factory messages. [factory.py](src/forgeflow/sim/factory.py) validates the client, run, world address and product identity. A stored order receipt allows a repeated submission to reuse the original decision. The worker acknowledges intake before remote discovery. A receipt means the order entered the factory. Only a release record establishes activation. Factory and application calls use distinct credentials supplied for that run.
+
+## From interviews to policy
+
+A mold records the proposed rules, their sources and remaining questions. Halden uses the published [rule set](src/forgeflow/halden/mold.json) and a recognized holiday amendment. [Interviews](src/forgeflow/sim/discovery.py) check the assumptions against staff replies. The engine does not learn arbitrary new policies from text.
+
+For Pantry, [discovery](src/forgeflow/larkspur/discovery.py) consults policy pages and role-specific contacts within a time budget. [Compilation](src/forgeflow/larkspur/pantry_policy.py) accepts constrained statements, records sources and checks for conflicting instructions. A response can leave a question unanswered. For example, the meal price basis does not establish a numeric price. [Review](src/forgeflow/larkspur/review.py) groups related permissions into concurrent structured model requests. A reviewer can withhold a permission. It cannot add an unsupported one. [Defaults and unresolved decisions](conversations/README.md) explain what the worker does when the evidence is insufficient.
+
+## Generation and checking
+
+Deterministic Python handles arithmetic, policy selection, scheduling and service writes. A model can help interpret ambiguous wording. The harness verifies authority, amounts, evidence and state before taking an action. [Generation](src/forgeflow/larkspur/generate.py) inserts validated values into a fixed Python product and stores its source, manifest, policy and boundary cases in local Git. The application uses the verified configuration and shared runtime.
+
+The model gets a constrained input and response schema. It has no shell, repository write tool or access to the check suite. The generator and verifier share a Python runtime, so this separation does not isolate a malicious local developer. [Halden checks](src/forgeflow/sim/verification.py) use independent expected values. Pantry compares the staged data, source and Git revision. The [Phase 17 gate](src/forgeflow/sim/release_gate.py) repeats Halden examples and checks applicable Pantry payment boundaries and prior reimbursement. The [offline examiner](src/forgeflow/larkspur/examiner.py) and [fault injection](scripts/mutation_check.py) provide additional tests outside deployment. These checks do not certify every possible staff instruction.
+
+## Deployment and traffic
+
+When explicitly configured, [the archive client](src/forgeflow/sim/product_repo.py) checks the account and repository owner, opens or reuses an issue and saves a product module under a run and order digest. The journal pairs local and remote revisions. Without this integration, Pantry uses its local Git commit and Halden uses the harness revision.
+
+[Publication](src/forgeflow/sim/publish.py) validates the receipt. A matching first delivery can reconcile an uncertain initial release. The worker does not blindly repeat an ambiguous change. Activation writes the route and version together. A failed change leaves the previous route active. Halden applies the rule version at ticket opening and retains pending decisions. Pantry queues tickets durably and can defer a response while processing continues. Work can wait behind a build or a slow service. No continuous-availability guarantee follows from an atomic switch.
+
+[Queue processing](src/forgeflow/larkspur/queue.py) reopens interrupted sessions with bounded retries. Saved results and operation keys protect replays. The desk matches approvals and settlements to expected references before advancing. A deferred receipt may still mean missing information, human review or an outstanding payment. [Measurement](src/forgeflow/sim/stages.py) tags model calls with the enclosing stage and records elapsed time even on exceptions. Earlier versions exposed fewer fields.

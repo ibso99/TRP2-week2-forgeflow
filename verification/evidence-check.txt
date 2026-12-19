@@ -1,0 +1,4 @@
+7 runs, 7 releases, 656 stage and event rows
+{'delivery': 126, 'redelivery': 15, 'delivery_failure': 46}
+48 interview rows. Priced model calls total USD 0.000813165
+Internal checks passed. Coverage and source authenticity require separate review.

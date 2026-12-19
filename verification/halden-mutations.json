@@ -1,0 +1,104 @@
+[
+  {
+    "fault": "late on day 30",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_holiday_delivery_boundaries"
+      ],
+      [
+        "FAIL",
+        "test_holiday_delivery_boundaries"
+      ],
+      [
+        "FAIL",
+        "test_inclusive_windows"
+      ]
+    ]
+  },
+  {
+    "fault": "approve at limit",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_strict_approval_thresholds"
+      ]
+    ]
+  },
+  {
+    "fault": "ignore prior refunds",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_prior_reimbursement_and_no_negative_payments"
+      ]
+    ]
+  },
+  {
+    "fault": "charge label per item",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_per_item_deduction_once_per_return_fee"
+      ]
+    ]
+  },
+  {
+    "fault": "drop holiday bonus",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_holiday_offer_and_accepted_credit"
+      ]
+    ]
+  },
+  {
+    "fault": "gift receives cash",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_e7_gift"
+      ]
+    ]
+  },
+  {
+    "fault": "ignore legal threat",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_escalations_and_unknowns"
+      ]
+    ]
+  },
+  {
+    "fault": "pay on denial",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_denied_then_contradictory_event"
+      ]
+    ]
+  },
+  {
+    "fault": "repeat approval",
+    "detected": true,
+    "tests": [
+      [
+        "ERROR",
+        "test_new_ids_and_concurrent_duplicate_events"
+      ],
+      [
+        "FAIL",
+        "test_denied_then_contradictory_event"
+      ]
+    ]
+  }
+]

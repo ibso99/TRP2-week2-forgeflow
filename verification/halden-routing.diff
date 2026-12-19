@@ -1,0 +1,67 @@
+diff --git a/src/forgeflow/sim/intent.py b/src/forgeflow/sim/intent.py
+index 9fd234e..1838482 100644
+--- a/src/forgeflow/sim/intent.py
++++ b/src/forgeflow/sim/intent.py
+@@ -31,8 +31,8 @@ def interpret(text: str) -> Intent:
+
+     text = text.replace("’", "'")
+     positive = (
+-        r"\b(unused|unworn|unopened|untouched|new in box|brand new|never (?:been )?(?:worn|used)|"
+-        r"tags? (?:still )?on|sealed|haven't (?:used|worn)|not (?:used|worn))\b"
++        r"\b(unused|unworn|unopened|untouched|new in box|brand new|never (?:been )?(?:worn|used|opened)|"
++        r"tags? (?:(?:are|is) )?(?:still )?on|sealed|haven't (?:used|worn|opened)|not (?:used|worn|opened))\b"
+     )
+     rest = re.sub(positive, "", text, flags=re.I)
+     unused = True if has(positive) else None
+@@ -40,18 +40,24 @@ def interpret(text: str) -> Intent:
+         r"\b(used|worn|wore|washed)\b(?! to)", rest, re.I
+     ):
+         unused = False
++    if has(r"\b(?:not (?:in )?(?:its )?original condition|tags? (?:removed|off)|"
++           r"tried (?:it |them )?on (?:a |the )?(?:trail|hike))\b"):
++        unused = False
+     fault = "none"
+     clean = re.sub(r"\b(?:isn't|not|never|no) (?:a )?(?:broken|damaged|defective|faulty|defect)\b",
+                    "", text, flags=re.I)
+-    if has(r"\b(wrong (?:size sent|item|product)|sent (?:me )?the wrong)\b"):
++    if re.search(r"\b(wrong (?:size sent|item|product)|sent (?:me )?the wrong)\b",
++                 re.sub(r"\b(?:not|wasn't) (?:the )?wrong (?:item|product)\b", "", clean, flags=re.I), re.I):
+         fault = "wrong_item"
+-    elif re.search(r"\b(cracked|arrived damaged|damaged on arrival|arrived broken)\b", clean, re.I):
++    elif re.search(r"\b(cracked|arrived damaged|damaged on arrival|arrived broken|arrived bent|bent on arrival)\b", clean, re.I):
+         fault = "damaged"
+-    elif re.search(r"\b(defect\w*|faulty|broke|broken|leaks?|stopped working|failed)\b", clean, re.I):
++    elif re.search(r"\b(defect\w*|faulty|broke|broken|leaks?|stopped working|failed|split along|got a hole|tore during)\b", clean, re.I):
+         fault = "defect"
+     negative = r"\b(?:no|not|don't want|do not want|don't need|do not need) (?:an? )?"
+     choice = "undecided"
+-    if has(r"\b(refund|return|money back|send (?:it |this )?back)\b") and not has(negative + "refund"):
++    if has(r"\b(refund|return(?:ing)?|(?:money|cash) back|send(?:ing)? (?:it |this )?back)\b") and not has(
++        negative + r"(?:refund|return|money back|cash back)|\b(?:do not|don't) (?:issue (?:a )?)?refund\b"
++    ):
+         choice = "refund"
+     if has(r"\b(exchange|swap)\b") and not has(negative + "(?:exchange|swap)"):
+         choice = "exchange"
+@@ -60,7 +66,9 @@ def interpret(text: str) -> Intent:
+     return Intent(
+         unused=unused, choice=choice, fault=fault,
+         declines_replacement=has(negative + "replacement|(?:decline|instead of) (?:a )?replacement"),
+-        missing_parts=has(r"\b(missing (?:a |the )?(?:part|piece|accessory)|incomplete|lost (?:the|a))"),
++        missing_parts=has(r"\b(missing (?:a |the )?(?:part|piece|accessory)|incomplete|"
++                          r"lost (?:the|a|my) (?!order|receipt)|without (?:the |a )?"
++                          r"(?:strap|cover|part|piece|accessory))"),
+         safety=has(r"\b(burn\w*|safety|injur\w*|hurt|fire|explod\w*|hospital|dangerous|unsafe|bleeding)\b"),
+         legal=has(r"\b(lawyer|legal action|suing|sue|lawsuit|attorney|court)\b"),
+     )
+@@ -120,6 +128,11 @@ async def classify(text: str, svc: Services) -> Intent:
+     if re.search(r"\b(?:do not|don't|no|not a) (?:issue (?:a )?)?refund\b",
+                  text.replace("’", "'"), re.I) and basic.choice == "undecided":
+         raise Fault("unclear_request")
++    # A complete routine request needs no external interpretation.
++    if (basic.fault == "none" and basic.unused is True and basic.choice == "refund"
++            and not re.search(r"\b(?:but|except|missing|lost|without|damag\w*|defect\w*|credit|exchange)\b",
++                              text, re.I)):
++        return basic
+     if os.getenv("FORGEFLOW_USE_GROQ") != "1":
+         return basic
+     try:

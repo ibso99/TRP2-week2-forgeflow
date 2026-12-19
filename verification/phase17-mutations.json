@@ -1,0 +1,676 @@
+[
+  {
+    "fault": "late on day 30",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_holiday_delivery_boundaries"
+      ],
+      [
+        "FAIL",
+        "test_holiday_delivery_boundaries"
+      ],
+      [
+        "FAIL",
+        "test_inclusive_windows"
+      ]
+    ]
+  },
+  {
+    "fault": "approve at limit",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_strict_approval_thresholds"
+      ]
+    ]
+  },
+  {
+    "fault": "ignore prior refunds",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_prior_reimbursement_and_no_negative_payments"
+      ]
+    ]
+  },
+  {
+    "fault": "charge label per item",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_per_item_deduction_once_per_return_fee"
+      ]
+    ]
+  },
+  {
+    "fault": "drop holiday bonus",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_holiday_offer_and_accepted_credit"
+      ]
+    ]
+  },
+  {
+    "fault": "gift receives cash",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_e7_gift"
+      ]
+    ]
+  },
+  {
+    "fault": "ignore legal threat",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_escalations_and_unknowns"
+      ]
+    ]
+  },
+  {
+    "fault": "pay on denial",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_denied_then_contradictory_event"
+      ]
+    ]
+  },
+  {
+    "fault": "repeat approval",
+    "detected": true,
+    "tests": [
+      [
+        "ERROR",
+        "test_new_ids_and_concurrent_duplicate_events"
+      ],
+      [
+        "FAIL",
+        "test_denied_then_contradictory_event"
+      ]
+    ]
+  },
+  {
+    "fault": "discard world result",
+    "detected": true,
+    "tests": [
+      [
+        "ERROR",
+        "test_approval_cannot_override_damaged_plan"
+      ],
+      [
+        "FAIL",
+        "test_changed_history_during_approval"
+      ],
+      [
+        "FAIL",
+        "test_changed_limit_applies_to_new_gift"
+      ],
+      [
+        "FAIL",
+        "test_e10_history"
+      ],
+      [
+        "FAIL",
+        "test_e1_jacket"
+      ],
+      [
+        "FAIL",
+        "test_e2_tent"
+      ],
+      [
+        "FAIL",
+        "test_e3_boots"
+      ],
+      [
+        "FAIL",
+        "test_e4_lamp"
+      ],
+      [
+        "FAIL",
+        "test_e4_replacement_declined"
+      ],
+      [
+        "FAIL",
+        "test_e5_final_sale"
+      ],
+      [
+        "FAIL",
+        "test_e6_stove"
+      ],
+      [
+        "FAIL",
+        "test_e7_fleece"
+      ],
+      [
+        "FAIL",
+        "test_e8_injury"
+      ],
+      [
+        "FAIL",
+        "test_e9_pan"
+      ],
+      [
+        "FAIL",
+        "test_gift_wear_still_matters"
+      ],
+      [
+        "FAIL",
+        "test_invalid_shipping_prevents_any_payment"
+      ],
+      [
+        "FAIL",
+        "test_negative_payment_receipt"
+      ],
+      [
+        "FAIL",
+        "test_old_ticket_before_new_approval_limit"
+      ],
+      [
+        "FAIL",
+        "test_private_model_skipped_on_simple_returns"
+      ],
+      [
+        "FAIL",
+        "test_refuse_cross_line_receipt"
+      ],
+      [
+        "FAIL",
+        "test_retry_after_last_settlement"
+      ],
+      [
+        "FAIL",
+        "test_service_rejection_inside_refund"
+      ]
+    ]
+  },
+  {
+    "fault": "trust stale return count",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_changed_history_during_approval"
+      ]
+    ]
+  },
+  {
+    "fault": "ignore nested rejection",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_service_rejection_inside_refund"
+      ]
+    ]
+  },
+  {
+    "fault": "force gift condition question",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_changed_limit_applies_to_new_gift"
+      ],
+      [
+        "FAIL",
+        "test_e7_fleece"
+      ]
+    ]
+  },
+  {
+    "fault": "refund retained kit part",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_e9_pan"
+      ],
+      [
+        "FAIL",
+        "test_no_partial_kit_when_only_kept_part_named"
+      ]
+    ]
+  },
+  {
+    "fault": "ignore receipt mismatch",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_refuse_cross_line_receipt"
+      ]
+    ]
+  },
+  {
+    "fault": "close after first settlement",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_e4_replacement_declined"
+      ]
+    ]
+  },
+  {
+    "fault": "stop after six reads",
+    "detected": true,
+    "tests": [
+      [
+        "ERROR",
+        "test_outage_longer_than_six_attempts"
+      ]
+    ]
+  },
+  {
+    "fault": "miss nested stock code",
+    "detected": true,
+    "tests": [
+      [
+        "ERROR",
+        "test_nested_stock_error_and_settlement"
+      ],
+      [
+        "ERROR",
+        "test_out_of_stock_cannot_bypass_approval"
+      ],
+      [
+        "ERROR",
+        "test_replayed_stock_failure_never_issues_second_payment"
+      ]
+    ]
+  },
+  {
+    "fault": "let damage imply injury",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_bent_on_arrival"
+      ],
+      [
+        "FAIL",
+        "test_shoe_split_in_normal_use"
+      ]
+    ]
+  },
+  {
+    "fault": "mix handbook and interview evidence",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_interviews_split_competing_topics"
+      ]
+    ]
+  },
+  {
+    "fault": "trust mismatched release",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_rejection_or_wrong_receipt_keeps_old_route"
+      ]
+    ]
+  },
+  {
+    "fault": "accept invalid cost",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_budget_validation_and_stop"
+      ],
+      [
+        "FAIL",
+        "test_reject_malformed_structured_output_and_missing_usage"
+      ]
+    ]
+  },
+  {
+    "fault": "ignore budget",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_atomic_concurrent_budget"
+      ],
+      [
+        "FAIL",
+        "test_key_read_and_optional_probe"
+      ],
+      [
+        "FAIL",
+        "test_unknown_billing_keeps_reservation_across_restarts"
+      ],
+      [
+        "FAIL",
+        "test_unlimited_key_does_not_remove_local_limit"
+      ]
+    ]
+  },
+  {
+    "fault": "skip calendar validation",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_virtual_clock_and_week"
+      ]
+    ]
+  },
+  {
+    "fault": "lose packing report replay",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_lost_all_receipts_then_matching_traffic_and_replay"
+      ],
+      [
+        "FAIL",
+        "test_product_injection_without_halden_rules"
+      ]
+    ]
+  },
+  {
+    "fault": "question overrun",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_interrupted_question_counts_on_resume"
+      ],
+      [
+        "FAIL",
+        "test_no_answers_cannot_release"
+      ],
+      [
+        "FAIL",
+        "test_rotation_limits_and_followup"
+      ],
+      [
+        "FAIL",
+        "test_two_orders_and_replay"
+      ]
+    ]
+  },
+  {
+    "fault": "trust an ambiguous approval",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_rotation_limits_and_followup"
+      ]
+    ]
+  },
+  {
+    "fault": "treat conflicting replies as agreement",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_ambiguous_billing_answer_and_contradiction"
+      ]
+    ]
+  },
+  {
+    "fault": "open the release gate from a draft",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_deadline_preserves_partial_draft"
+      ],
+      [
+        "FAIL",
+        "test_rotation_limits_and_followup"
+      ]
+    ]
+  },
+  {
+    "fault": "ignore meal hazards",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_swap_risks"
+      ]
+    ]
+  },
+  {
+    "fault": "allow changes at cutoff",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_cutoff_boundary"
+      ],
+      [
+        "FAIL",
+        "test_summer_and_dst_transition"
+      ]
+    ]
+  },
+  {
+    "fault": "approve at wrong boundary",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_approval_threshold"
+      ]
+    ]
+  },
+  {
+    "fault": "skip balance recheck",
+    "detected": true,
+    "tests": [
+      [
+        "ERROR",
+        "test_balance_changed_during_wait"
+      ]
+    ]
+  },
+  {
+    "fault": "pay on rejected approval",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_denied_is_terminal"
+      ]
+    ]
+  },
+  {
+    "fault": "discard the inclusive boundary",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_conflicting_policy_page"
+      ],
+      [
+        "FAIL",
+        "test_replay_and_history"
+      ],
+      [
+        "FAIL",
+        "test_boundary"
+      ]
+    ]
+  },
+  {
+    "fault": "trust a modified interview",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_changed_conversation"
+      ],
+      [
+        "FAIL",
+        "test_duplicate_ref_or_altered_mold"
+      ]
+    ]
+  },
+  {
+    "fault": "ignore contradictory sources",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_conflicting_amount"
+      ],
+      [
+        "FAIL",
+        "test_conflicting_policy_page"
+      ]
+    ]
+  },
+  {
+    "fault": "reuse a version with new contents",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_version_collision"
+      ]
+    ]
+  },
+  {
+    "fault": "accept invented model quotes",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_fabricated_proposal"
+      ]
+    ]
+  },
+  {
+    "fault": "approve an edited ticket",
+    "detected": true,
+    "tests": [
+      [
+        "ERROR",
+        "test_inspect_without_compiler"
+      ]
+    ]
+  },
+  {
+    "fault": "ignore a changed order",
+    "detected": true,
+    "tests": [
+      [
+        "ERROR",
+        "test_inspect_without_compiler"
+      ]
+    ]
+  },
+  {
+    "fault": "trust rewritten boundaries",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_generated_expectations_cannot_grade_themselves"
+      ]
+    ]
+  },
+  {
+    "fault": "drop source verification",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_changed_source_id"
+      ]
+    ]
+  },
+  {
+    "fault": "ignore appended code",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_cannot_append_code"
+      ],
+      [
+        "FAIL",
+        "test_mismatched_module"
+      ]
+    ]
+  },
+  {
+    "fault": "discard early webhooks",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_early_settlement_survives_restart"
+      ],
+      [
+        "FAIL",
+        "test_quarantine_wrong_order"
+      ],
+      [
+        "FAIL",
+        "test_unrelated_approval_cannot_pay"
+      ]
+    ]
+  },
+  {
+    "fault": "reuse changed delivery",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_request_collision"
+      ]
+    ]
+  },
+  {
+    "fault": "ignore unfamiliar change lines",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_no_partial_change"
+      ]
+    ]
+  },
+  {
+    "fault": "allow conflicting service records",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_wrapper_conflict"
+      ]
+    ]
+  },
+  {
+    "fault": "ignore the cutoff week",
+    "detected": true,
+    "tests": [
+      [
+        "FAIL",
+        "test_cutoff_wrong_week"
+      ]
+    ]
+  }
+]

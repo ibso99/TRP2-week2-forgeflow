@@ -1,0 +1,12 @@
+Case  Action        Cents  Ticket state           Policy clauses
+E1    refund        17200  solved                 R1,R5,R6
+E2    refund        41200  pending_approval       R1,R5,R6,R10
+E3    offer         15200  waiting_on_customer    R2,R5,R6
+E4    replacement       0  solved                 R3,R5
+E5    decline           0  solved                 R4
+E6    identify          0  waiting_on_customer    R9
+E7    credit         8200  solved                 R1,R8,R5,R6
+E8    handoff           0  with_person            R11
+E9    refund         4343  solved                 R1,R12,R5,R6
+E10   handoff           0  with_person            R11
+All ten published initial decisions passed in a temporary local shift.

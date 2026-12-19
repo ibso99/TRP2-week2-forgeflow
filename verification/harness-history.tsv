@@ -1,0 +1,26 @@
+3b65d84af14331575764720cd1c0b982e562a8a5	2026-12-19T11:17:26-05:00	Bind Pantry subscriptions from tickets, source meal rates and retry Factory catalog faults
+f46bbae885cbb79c64242bed545c9a133fd98245	2026-12-19T10:31:02-05:00	Resolve compact Pantry orders by verified ID and prioritize Relay order replies
+7afc3d5e1d79f4c243e6d131f29bc128491a0c85	2026-12-19T08:57:58-05:00	Clarify scheduling intent, distinguish provider failures and retest both actions independently
+0e913e8921bc1b23212815b81221b3bc98ef6667	2026-12-19T08:49:42-05:00	Normalize Pantry tickets, bind meal and schedule requests, validate changes and recover queued work
+43826de9dd38d46ee0b738bc302a75129d396363	2026-12-19T05:22:26-05:00	Back off on Relay faults, recover Pantry orders and reconcile delayed approvals
+f44bb9db7e83e5f5e2c3be48f8507f7937b65a17	2026-12-18T12:29:00-05:00	Distinguish Factory initialization from catalog errors and reconnect on transient MCP startup failures
+d000bfd78471492468a00b2083d553d7ef59292f	2026-12-18T12:10:56-05:00	Recover interrupted Pantry discovery and verify day-specific changes, refunds and reporting
+da0a04244f26a06b9c10342a12c3651f9df4d83e	2026-12-18T11:45:08-05:00	Compare Pantry evidence with actual runtime checks and require explicit per-action verdicts
+7b1a03d69ae55182100ced9eefa9139ea780194e	2026-12-18T11:38:32-05:00	Gate Larkspur Relay releases on sourced rules and bounded OpenRouter review
+5546558be2fb32ad41e8854b03e1406fa09e8cae	2026-12-18T11:06:00-05:00	Route Pantry tickets, change orders, packing jobs and delayed events through a local Factory Relay
+fb49a9ae88be97f7db5343b5b4102440e474f273	2026-12-18T10:51:03-05:00	Verify fictional Pantry builds independently and hold changed claims before payment
+ee3388272d1b46aa5a8c80c87cec48b0f5e1534b	2026-12-18T10:38:17-05:00	Compile sourced Pantry policy candidates and record reproducible Python products in local Git
+ee76c7eb27224d853f6a0e00040ecb42338783ef	2026-12-18T10:26:02-05:00	Rehearse Larkspur subscription changes, approval and settlement with replay protection
+e78c65918a03f3d5c3ece7518163cebd252f7831	2026-12-18T10:13:03-05:00	Collect bounded Larkspur interviews and preserve sourced, versioned discovery drafts
+5ecea716de05f0e529f54d084477fb25703e5fc5	2026-12-18T10:03:25-05:00	Split Factory product adapters, reconcile lost release replies and add bounded OpenRouter requests
+f09d9edb26fb631d9fa148aacabf66f507971220	2026-12-16T02:10:31-05:00	Correct Halden defect routing, stock fallback, read retries and discovery
+58f4a1f8d546a696087fed19e4639c5b955be95c	2026-12-16T00:39:31-05:00	Verify Halden outcomes independently and guard approvals, settlement and discovery
+4f3744aeb6b5a7f96279e1b61c2c3560b785b52c	2026-12-16T00:13:02-05:00	Decode wrapped world replies and restore Halden discovery and ticket processing
+8154dc2291245aee6f0bf32a99927e39b3766440	2026-12-15T09:18:19-05:00	Use the token-scoped Sim Hours /api/mcp endpoint for both world roles
+d2f37f98b6aa1f766414ee8b9aa7b24f25ca4cf8	2026-12-15T08:52:21-05:00	Record redacted world URL structure before validating a Factory order
+93c8c2d12350993aea9b3be501dd976a08565024	2026-12-15T07:44:47-05:00	Pin Factory world routing to the public run URL and distinguish declined orders from Relay receipts
+0cdc0b7a15d044adbc2122d35e6095e833667287	2026-12-15T07:26:03-05:00	Rehearse 40 returns, recheck approvals and add Groq preflight and run evidence
+17a9b22040d87b35a38d7372d744db04b8a85cfe	2026-12-15T07:08:25-05:00	Separate synthetic Relay delivery IDs from active Factory runs
+339accacb9c18b191b20c1be6d89e1d2acd01920	2026-12-15T06:45:45-05:00	Connect the interim Halden desk to Factory Relay and test replay, approvals and settlement on loopback
+5f7a9f8b616114ee5ab260c30c341c94cd788d34	2026-12-14T11:15:43-05:00	Implement Halden Trail rules, approval replay and holiday policy switching for local shifts
+a16a70f14af855452170559ac58df511e1401295	2026-12-14T11:08:47-05:00	Preserve verified Phase 1 Factory v1 server and local checks
