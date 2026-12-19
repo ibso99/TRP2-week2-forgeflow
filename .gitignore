@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.pytest_cache/
+.runtime/
+*.sqlite*
+.DS_Store
+
+# Local records and credentials
+*.sqlite3-*
+*.db
+*.key
+*.pem
+ForgeFlow-Run-Evidence*.json
+*.bundle
+*.zip
+.gh-token*
