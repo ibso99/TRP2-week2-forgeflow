@@ -1,4 +1,7 @@
-7 runs, 7 releases, 656 stage and event rows
+7 runs, 7 releases, 696 stage and event rows
 {'delivery': 126, 'redelivery': 15, 'delivery_failure': 46}
 48 interview rows. Priced model calls total USD 0.000813165
+halden-2 replays matched 7 initial receipts {'handled': 40}
+halden-3 replays matched 7 initial receipts {'deferred': 19, 'handled': 19}
+Matched Halden IDs 38 faster on Halden 3 32 median reduction in receipt time (ms) 1011.0
 Internal checks passed. Coverage and source authenticity require separate review.

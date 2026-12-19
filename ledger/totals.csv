@@ -1,5 +1,7 @@
 label,stage,rows,timed,ms_sum,priced,usd_sum
+halden-2,app_service,4,4,31483,0,
 halden-2,delivery,40,40,204829,0,
+halden-2,factory_service,4,4,1590,0,
 halden-2,final,40,0,,0,
 halden-2,intent,40,0,,0,
 halden-2,order_validated,2,0,,0,
@@ -37,7 +39,7 @@ pantry-5,redelivery,1,0,,0,
 pantry-5,release,1,0,,0,
 pantry-5,verification,1,0,,0,
 pantry-5,verify,3,3,6838,3,0.00026191
-pantry-6,app_service,1,1,1375,0,
+pantry-6,app_service,33,33,157444,0,
 pantry-6,delivery,44,44,254312,0,
 pantry-6,delivery_failure,46,0,,0,
 pantry-6,discovery,1,0,,0,

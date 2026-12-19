@@ -7,6 +7,7 @@ from collections import Counter
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
+from statistics import median
 
 from phase17_evidence import RUNS
 
@@ -86,6 +87,24 @@ def main():
     print(dict(Counter(r["kind"] for r in requests)))
     print(f"{len(questions)} interview rows. Priced model calls total USD",
           sum(Decimal(r["observed_usd"]) for r in runs if r["observed_usd"]))
+    # Compare receipt times only for the same ticket IDs across the two runs.
+    paired = []
+    for label in ("halden-2", "halden-3"):
+        rows = [r for r in requests if r["label"] == label]
+        original = {r["request_id"]: r for r in rows if r["kind"] == "delivery"}
+        check(len(original) == sum(r["kind"] == "delivery" for r in rows), "duplicate delivery")
+        repeats = [r for r in rows if r["kind"] == "redelivery"]
+        for r in repeats:
+            prior = original[r["request_id"].removeprefix("again-")]
+            check(all(prior[k] == r[k] for k in ("version", "outcome", "commit")),
+                  "replay differs from first receipt")
+        paired.append({k: int(r["elapsed_ms"]) for k, r in original.items() if r["elapsed_ms"]})
+        print(label, "replays matched", len(repeats), "initial receipts",
+              dict(Counter(r["outcome"] for r in original.values())))
+    before, after = paired
+    differences = [before[k] - after[k] for k in before.keys() & after.keys()]
+    print("Matched Halden IDs", len(differences), "faster on Halden 3", sum(v > 0 for v in differences),
+          "median reduction in receipt time (ms)", median(differences))
     print("Internal checks passed. Coverage and source authenticity require separate review.")
 
 
