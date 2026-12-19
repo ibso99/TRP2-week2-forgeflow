@@ -1,0 +1,112 @@
+{
+  "synthetic": true,
+  "run": "phase19-synthetic-pantry",
+  "github": "mock",
+  "world": "loopback",
+  "review_stages": [
+    "verify",
+    "verify",
+    "verify"
+  ],
+  "review_model": "stub",
+  "repository": "fixture-bot/forgeflow-larkspur-pantry",
+  "issue_body": "Run phase19-synthetic-pantry\nVersion 1.0.0\nLocal source d475c9f576007a8cf27675ffbe741988c31b6b9d",
+  "commit_message": "Build forgeflow-larkspur-pantry 1.0.0 for run phase19-synthetic-pantry (#1)\n\nSource d475c9f576007a8cf27675ffbe741988c31b6b9d",
+  "module_sha256": "2ba42fb4aa50035f157f89238f1f1ca0e1859540038dc23c33d3857273e794a4",
+  "release": {
+    "label": "pantry-synthetic-19",
+    "run": "phase19-synthetic-pantry",
+    "seq": "28",
+    "at_utc": "2026-12-19T20:26:06.450208+00:00",
+    "product": "pantry",
+    "order": "synthetic-box-desk",
+    "operation": "mark_build_complete",
+    "version": "1.0.0",
+    "commit": "64f2b4e9c005651d710df883dd6c897aa8ca5db7",
+    "proof": "receipt",
+    "virtual_now": "2026-12-14T08:00:00+00:00"
+  },
+  "events": [
+    {
+      "label": "pantry-synthetic-19",
+      "seq": "2",
+      "stage": "order_validated",
+      "outcome": "validated",
+      "commit": "",
+      "version": "",
+      "detail": ""
+    },
+    {
+      "label": "pantry-synthetic-19",
+      "seq": "20",
+      "stage": "verification",
+      "outcome": "recorded",
+      "commit": "d475c9f576007a8cf27675ffbe741988c31b6b9d",
+      "version": "1.0.0",
+      "detail": "{\"checks\": [\"schema\", \"git\", \"policy\"], \"commit\": \"d475c9f576007a8cf27675ffbe741988c31b6b9d\", \"outside\": 35, \"synthetic\": true, \"version\": \"1.0.0\"}"
+    },
+    {
+      "label": "pantry-synthetic-19",
+      "seq": "21",
+      "stage": "prepare",
+      "outcome": "ok",
+      "commit": "d475c9f576007a8cf27675ffbe741988c31b6b9d",
+      "version": "1.0.0",
+      "detail": "{\"instrumented\": true, \"order\": \"synthetic-box-desk\"}"
+    },
+    {
+      "label": "pantry-synthetic-19",
+      "seq": "22",
+      "stage": "gate_passed",
+      "outcome": "recorded",
+      "commit": "d475c9f576007a8cf27675ffbe741988c31b6b9d",
+      "version": "1.0.0",
+      "detail": "{\"checks\": [\"verified_permissions\", \"claim_boundaries_and_balance_twice\"], \"commit\": \"d475c9f576007a8cf27675ffbe741988c31b6b9d\", \"order\": \"synthetic-box-desk\", \"version\": \"1.0.0\"}"
+    },
+    {
+      "label": "pantry-synthetic-19",
+      "seq": "23",
+      "stage": "gate",
+      "outcome": "ok",
+      "commit": "d475c9f576007a8cf27675ffbe741988c31b6b9d",
+      "version": "1.0.0",
+      "detail": "{\"instrumented\": true, \"order\": \"synthetic-box-desk\"}"
+    },
+    {
+      "label": "pantry-synthetic-19",
+      "seq": "24",
+      "stage": "product_archive",
+      "outcome": "recorded",
+      "commit": "64f2b4e9c005651d710df883dd6c897aa8ca5db7",
+      "version": "1.0.0",
+      "detail": "{\"bot\": \"fixture-bot\", \"commit\": \"64f2b4e9c005651d710df883dd6c897aa8ca5db7\", \"issue\": 1, \"order\": \"synthetic-box-desk\", \"source_commit\": \"d475c9f576007a8cf27675ffbe741988c31b6b9d\", \"version\": \"1.0.0\"}"
+    },
+    {
+      "label": "pantry-synthetic-19",
+      "seq": "25",
+      "stage": "archive",
+      "outcome": "ok",
+      "commit": "64f2b4e9c005651d710df883dd6c897aa8ca5db7",
+      "version": "1.0.0",
+      "detail": "{\"instrumented\": true, \"issue\": 1, \"order\": \"synthetic-box-desk\", \"source_commit\": \"d475c9f576007a8cf27675ffbe741988c31b6b9d\"}"
+    },
+    {
+      "label": "pantry-synthetic-19",
+      "seq": "27",
+      "stage": "publish",
+      "outcome": "ok",
+      "commit": "64f2b4e9c005651d710df883dd6c897aa8ca5db7",
+      "version": "1.0.0",
+      "detail": "{\"instrumented\": true, \"order\": \"synthetic-box-desk\"}"
+    },
+    {
+      "label": "pantry-synthetic-19",
+      "seq": "28",
+      "stage": "release",
+      "outcome": "receipt",
+      "commit": "64f2b4e9c005651d710df883dd6c897aa8ca5db7",
+      "version": "1.0.0",
+      "detail": "mark_build_complete"
+    }
+  ]
+}

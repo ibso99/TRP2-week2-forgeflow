@@ -1,0 +1,40 @@
+Phase 19 | 19 December 2026 | selected offline check output
+Python 3.12.16
+
+$ .venv/bin/python -m unittest discover -s tests
+Ran 412 tests in 86.819s
+
+OK
+
+$ .venv/bin/python -m unittest discover -s tests -p 'test_phase19.py' -v
+test_archive_without_publication_and_legacy_gate (test_phase19.ArchiveEvidence.test_archive_without_publication_and_legacy_gate) ... ok
+test_example (test_phase19.ArchiveEvidence.test_example) ... ok
+test_gate_must_precede_archive (test_phase19.ArchiveEvidence.test_gate_must_precede_archive) ... ok
+test_missing_archive (test_phase19.ArchiveEvidence.test_missing_archive) ... ok
+test_unrecognized_event (test_phase19.ArchiveEvidence.test_unrecognized_event) ... ok
+test_wrong_bot (test_phase19.ArchiveEvidence.test_wrong_bot) ... ok
+test_wrong_issue (test_phase19.ArchiveEvidence.test_wrong_issue) ... ok
+test_wrong_release (test_phase19.ArchiveEvidence.test_wrong_release) ... ok
+test_wrong_source (test_phase19.ArchiveEvidence.test_wrong_source) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.003s
+
+OK
+
+$ .venv/bin/python tests/rehearse_archive.py
+Published example passed the trace checks.
+Phase 19 passed | synthetic Pantry order | gate → issue → Git commit → local release
+Loopback only. No GitHub or Sim Hours requests.
+
+$ .venv/bin/python -I scripts/verify_phase18.py
+Both references and regenerated source hashes agree. No network calls.
+Private receipt not checked.
+
+Private source comparison with scripts/verify_evidence.py --snapshot
+Matched 8 CSV files against the private snapshot.
+Exported events accounted for 3084
+7 runs, 7 releases, 3061 stage and event rows
+{'delivery': 499, 'redelivery': 23, 'delivery_failure': 53}
+92 interview rows. Priced model calls total USD 0.000813165
+Internal checks passed. Coverage and source authenticity require separate review.

@@ -29,3 +29,7 @@ Each Pantry run that reached release includes one packing report in its timed re
 Run `python3 scripts/verify_evidence.py` from the repository or extracted attachment. The check validates the joins, event counts, timings, costs and replay outcomes. A reviewer who holds the original private JSON can also run `python3 scripts/verify_evidence.py --snapshot /path/to/ForgeFlow-Run-Evidence.json` to regenerate the eight CSVs in a temporary directory and compare their bytes. A later export may have a different timestamp or additional events.
 
 The [collector](../scripts/phase17_evidence.py) reads the original local journal. The [projector](../scripts/build_evidence.py) creates a fresh set of CSVs. Review any new export privately before publication.
+
+## Archive records after these runs
+
+The [Phase 19 example](../verification/phase19.md) uses its own run label and temporary tables. In new exports, `verification` and `gate_passed` preserve the checked revision when present. The `product_archive` row carries the archive commit. Its JSON detail links the source revision, order, issue, version and bot when recorded. A measured stage can carry order and issue context alongside the `instrumented` flag. The run totals exclude these stage summaries from model counts to avoid counting usage twice. Earlier records can lack the bot or gate order. The historical CSV files are unchanged.

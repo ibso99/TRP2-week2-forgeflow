@@ -294,7 +294,8 @@ class Harness:
         with measured(self.db, run, release.product, "gate", release.commit,
                       order=oid, version=build.version):
             checks = examine(self.mode, self.db, run, build)
-            self.db.log(run, "gate_passed", checks=checks, version=build.version, commit=release.commit)
+            self.db.log(run, "gate_passed", order=oid, checks=checks,
+                        version=build.version, commit=release.commit)
         if self.bot is None:
             return release
         with measured(self.db, run, release.product, "archive", release.commit,
@@ -304,7 +305,8 @@ class Harness:
                 remote = await self.bot.archive(self.mode, run, oid, build.version, release.commit, source)
             receipt.update(remote)
             self.db.put(run, "product_archive", oid, remote)
-            self.db.log(run, "product_archive", order=oid, version=build.version, **remote)
+            self.db.log(run, "product_archive", order=oid, version=build.version,
+                        bot=self.bot.login, **remote)
             return replace(release, commit=remote["commit"], repo=remote["repository"])
 
     def activate(self, release, world, now, proof):

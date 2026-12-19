@@ -2,7 +2,7 @@
 
 A Python Factory v1 harness for the 10 Academy TRP2 Week 2 simulation. One Relay worker accepts build orders and serves two products in separate modes. Halden Trail handles returns. Larkspur Pantry handles meal complaints, changes to subscription boxes and a weekly packing report.
 
-**Start with [CLAIMS.md](CLAIMS.md)** for the evidence and its limits. [DESIGN.md](DESIGN.md) describes the implementation. [RELEASES.md](RELEASES.md) identifies historical releases. [RESULTS.md](RESULTS.md) explains observed costs, timing and failures. This Phase 18 snapshot includes changes made after the recorded runs. Older PHASE documents are development notes.
+**Start with [CLAIMS.md](CLAIMS.md)** for the evidence and its limits. [DESIGN.md](DESIGN.md) describes the implementation. [RELEASES.md](RELEASES.md) identifies historical releases. [RESULTS.md](RESULTS.md) explains observed costs, timing and failures. This Phase 19 snapshot includes changes made after the recorded runs. The [order-to-release walkthrough](verification/phase19.md) shows how to trace one synthetic order through the gate, issue, commits and activation. Older PHASE documents are development notes.
 
 ## Run offline
 
@@ -18,6 +18,8 @@ bash scripts/check_phase161.sh
 .venv/bin/python scripts/mutation_check.py
 .venv/bin/python scripts/verify_evidence.py
 .venv/bin/python scripts/verify_phase18.py
+.venv/bin/python -m unittest discover -s tests -p 'test_phase19.py' -v
+.venv/bin/python tests/rehearse_archive.py
 ```
 
 Installation downloads dependencies. The checks use local fixtures, mock providers and loopback servers. The mutation check deliberately changes temporary copies and can take several minutes. For a shorter Pantry demonstration, run these commands in the installed checkout.

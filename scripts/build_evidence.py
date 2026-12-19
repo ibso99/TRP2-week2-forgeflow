@@ -7,7 +7,7 @@ from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 
-from phase17_evidence import RUNS, SENSITIVE, select
+from phase17_evidence import FIELDS, RUNS, SENSITIVE, select
 
 
 def csv_file(path, columns, rows):
@@ -30,11 +30,17 @@ def duration(first, last):
     return round(delta.total_seconds() * 1000)
 
 
-def project(raw, dest):
+def instrumented(detail):
+    if isinstance(detail, str) and detail.startswith("{"):
+        detail = json.loads(detail)
+    return detail == "instrumented" or (isinstance(detail, dict) and detail.get("instrumented") is True)
+
+
+def project(raw, dest, *, runs=RUNS):
     ledger, deliveries, releases, totals, qa, decisions, metrics = [], [], [], [], [], [], []
     coverage = []
     for label, run in raw["runs"].items():
-        if run["run"] != RUNS[label]:
+        if run["run"] != runs[label]:
             raise ValueError("Unexpected run")
         product = "Halden Trail" if label.startswith("halden") else "Larkspur Pantry"
         rows = run["events"]
@@ -84,16 +90,25 @@ def project(raw, dest):
                 continue
             elif kind == "service":
                 entry.update(stage=d["role"] + "_service", detail=d["tool"])
+            elif kind in ("product_archive", "gate_passed"):
+                # The gate checks the local revision. The archive has a different commit.
+                data = select(d, FIELDS[kind])
+                entry.update(outcome="recorded", detail=data, commit=data["commit"],
+                             version=data["version"])
             elif kind in ("discovery", "requirements", "verification", "change_received",
-                          "change_verified", "order_ack", "run_stopped", "recovered", "gate_passed"):
+                          "change_verified", "order_ack", "run_stopped", "recovered"):
                 entry.update(outcome=d.get("result", "recorded"), detail=d)
+                if kind == "verification" and d.get("commit"):
+                    entry["commit"] = d["commit"]
             elif kind in ("ticket_retry", "ticket_enqueued", "final", "settlement"):
                 entry.update(detail=select(d, "attempt cents"))
             elif kind == "stage":
                 entry.update(**select(d, "stage harness model outcome commit cost_usd"))
-                entry.update(tokens=d.get("total_tokens", ""), detail="instrumented")
+                context = select(d, "order issue source_commit")
+                detail = dict(instrumented=True, **context) if context else "instrumented"
+                entry.update(tokens=d.get("total_tokens", ""), detail=detail)
             else:
-                continue
+                raise ValueError(f"Unsupported exported event at {label}/{seq}: {kind}")
             ledger.append(entry)
         for q in questions:
             qa.append(dict(label=label, **select(q, "id role topic question answer status")))
@@ -104,7 +119,7 @@ def project(raw, dest):
         coverage.append(dict(label=label, events=len(rows), ledger_rows=len(items),
                              conversation_events=conversations, saved_questions=len(run["questions"]),
                              decisions=len(run["decisions"])))
-        calls = [row for row in items if row["model"] and row["detail"] != "instrumented"]
+        calls = [row for row in items if row["model"] and not instrumented(row["detail"])]
         elapsed = [row["elapsed_ms"] for row in items if row["stage"] == "delivery" and row["elapsed_ms"] != ""]
         costs = [Decimal(str(row["cost_usd"])) for row in calls if row["cost_usd"] not in ("", None)]
         totals.append(dict(label=label, run=run["run"], snapshot_utc=raw["at"], model_rows=len(calls),

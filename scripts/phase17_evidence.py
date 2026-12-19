@@ -20,8 +20,8 @@ RUNS = {
 }
 FIELDS = {
     "stage": "attempt status product stage harness model outcome elapsed_ms total_tokens cost_usd commit version order request_id issue source_commit",
-    "gate_passed": "checks version commit",
-    "product_archive": "order version commit issue source_commit",
+    "gate_passed": "order checks version commit",
+    "product_archive": "order version commit issue source_commit bot",
     "release": "product order version commit virtual_now mode operation proof",
     "order_validated": "", "order_ack": "elapsed_ms result ack_ms",
     "build_failed": "code", "discovery": "contacts questions answers pages_read",
