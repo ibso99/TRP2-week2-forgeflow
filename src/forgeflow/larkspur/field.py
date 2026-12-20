@@ -47,8 +47,8 @@ def read_ticket(text):
 class FieldDesk(Desk):
     parse_request = staticmethod(read_ticket)
 
-    def __init__(self, services, policy, lock, controls):
-        super().__init__(services, policy, lock)
+    def __init__(self, services, policy, lock, controls, *, pin=None):
+        super().__init__(services, policy, lock, pin=pin)
         self._bound_sub = None
         self.enabled = frozenset(controls["enabled"])
         self.terms = controls.get("pantry", {})
@@ -323,11 +323,13 @@ class FieldPantry(Pantry):
         return update(prior, build)
 
     @staticmethod
-    def desk(svc):
-        route = svc.journal.get(svc.run, "pantry_route", "active")
+    def desk(svc, pin=None):
+        from .binding import snapshot
+        route = (snapshot(svc.journal, svc.run, pin) if pin else
+                 svc.journal.get(svc.run, "pantry_route", "active"))
         if (not route or not route["candidate"].get("controls")
                 or not route["candidate"]["controls"].get("verified")
                 or fingerprint(route["candidate"]) != route["candidate_hash"]):
             raise Fault("invalid_field_route")
         return FieldDesk(PantryServices(svc), Policy.model_validate(route["policy"]),
-                         asyncio.Lock(), route["candidate"]["controls"])
+                         asyncio.Lock(), route["candidate"]["controls"], pin=pin)

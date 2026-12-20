@@ -74,7 +74,9 @@ def project(raw, dest, *, runs=RUNS):
                 start = ""
             elif kind in ("delivery", "redelivery", "delivery_failure"):
                 if kind == "delivery_failure":
-                    entry.update(version=d.get("version", ""), commit="", detail=d.get("attempt", ""))
+                    observed = d.get("version", "")
+                    entry.update(version=observed, commit=releases_by_version.get(observed, ""),
+                                 detail=d.get("attempt", ""))
                 deliveries.append({key: entry[key] for key in
                                    "label seq at_utc request_id version outcome elapsed_ms commit".split()}
                                   | dict(kind=kind, virtual_now=d.get("virtual_now", "")))

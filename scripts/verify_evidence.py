@@ -121,7 +121,7 @@ def main():
         else:
             check(r["kind"] == row["stage"] and all(row[k] == r[k] for k in
                   ("outcome", "request_id", "elapsed_ms")), "inconsistent request")
-            if r["kind"] != "delivery_failure":
+            if r["kind"] != "delivery_failure" or r["version"] or r["commit"]:
                 check(r["request_id"] and versions[r["label"], r["version"]] == r["commit"],
                       "request lacks a matching release")
     check(len(requests) == sum(r["stage"] in ("delivery", "redelivery", "delivery_failure")

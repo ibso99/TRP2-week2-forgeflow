@@ -78,6 +78,17 @@ class ArchiveEvidence(unittest.TestCase):
         totals, = demo.read(ledger / "runs.csv")
         self.assertEqual((totals["model_rows"], totals["priced_rows"]), ("0", "0"))
 
+    def test_failures_use_explicit_release_only(self):
+        first = dict(self.release, version="1.0.0", commit="a"*40)
+        second = dict(first, version="1.1.0", commit="b"*40)
+        ledger = self.project_events([
+            ("release", first), ("release", second),
+            ("delivery_failure", dict(request_id="A", code="timeout", version="1.0.0")),
+            ("delivery_failure", dict(code="unavailable")),
+        ])
+        rows = demo.read(ledger.parent / "deliveries/requests.csv")
+        self.assertEqual([(r["version"], r["commit"]) for r in rows], [("1.0.0", "a"*40), ("", "")])
+
     def test_unrecognized_event(self):
         with self.assertRaisesRegex(ValueError, "Unsupported exported event"):
             self.project_events([("unexpected", {})])

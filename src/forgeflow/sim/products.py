@@ -61,8 +61,8 @@ class Halden:
             return args["payload"]["ticket_id"]
         return None
 
-    async def handle(self, svc, args, lock):
-        shift = Shift(svc)
+    async def handle(self, svc, args, lock, *, pin=None):
+        shift = Shift(svc, pin=pin)
         kind = args["kind"]
         if kind == "ticket.created":
             case = await shift.ticket(args["payload"], args["virtual_now"], write_lock=lock)

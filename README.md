@@ -2,7 +2,14 @@
 
 A Python Factory v1 harness for the 10 Academy TRP2 Week 2 simulation. One Relay worker accepts build orders and serves two products in separate modes. Halden Trail handles returns. Larkspur Pantry handles meal complaints, changes to subscription boxes and a weekly packing report.
 
-**Start with [CLAIMS.md](CLAIMS.md)** for the evidence and its limits. [DESIGN.md](DESIGN.md) describes the implementation. [RELEASES.md](RELEASES.md) identifies historical releases. [RESULTS.md](RESULTS.md) explains observed costs, timing and failures. This Phase 21 snapshot includes changes made after the recorded runs. The [order-to-release walkthrough](verification/phase19.md) shows how to trace one synthetic order through the gate, issue, commits and activation. The [discovery map](verification/requirements.md) links requirements to implementation and tests. [Phase 20](verification/phase20.md) describes the independent payment checks and outstanding questions. [Phase 21](verification/phase21.md) explains the invoice hold, test-mode checks and reconciliation of the published tables. Older PHASE documents are development notes.
+## Review the harness
+
+[Follow a staff answer through the harness](verification/release-review.md) for two approval boundaries, the invoice default, the 13:11 Pantry receipt and a replay across a policy change. [DESIGN.md](DESIGN.md) describes the worker. [CLAIMS.md](CLAIMS.md) separates observed behavior and remaining gaps.
+
+- **Discovery.** Read the [interviews and defaults](conversations/README.md), [Halden mold](src/forgeflow/halden/mold.json) and [rule-to-test map](verification/requirements.md).
+- **Build and release.** Compare the [release register](RELEASES.md) with the [historical ledger](ledger/README.md). The [GitHub rehearsal](verification/phase18.md) and [synthetic order walkthrough](verification/phase19.md) are separate exercises.
+- **Checks and traffic.** Inspect the [payment checker](verification/phase20.md), [invoice handling](verification/phase21.md), [schedule probes](src/forgeflow/sim/schedule_checks.py) and [restart tests](tests/test_release_binding.py).
+- **Results.** [RESULTS.md](RESULTS.md) reports costs, timings and failures from seven exported runs. The later fixes have offline tests. Historical outcomes remain unchanged.
 
 ## Run offline
 
@@ -24,6 +31,8 @@ bash scripts/check_phase161.sh
 .venv/bin/python -m unittest discover -s tests -p 'test_phase20.py' -v
 .venv/bin/python -m unittest discover -s tests -p 'test_phase21.py' -v
 .venv/bin/python scripts/verify_submission.py
+.venv/bin/python scripts/trace_releases.py
+.venv/bin/python -m unittest discover -s tests -p 'test_release_binding.py' -v
 ```
 
 Installation downloads dependencies. The checks use local fixtures, mock providers and loopback servers. The mutation check deliberately changes temporary copies and can take several minutes. For a shorter Pantry demonstration, run these commands in the installed checkout.

@@ -2,10 +2,13 @@
 
 **Ibsa Nuru · TRP2 Week 2 · ForgeFlow**
 
-The strongest live evidence is Halden's version switch and the Pantry release trail. Pantry resolution and availability remain unproven. This repository combines a Phase 21 snapshot with earlier run evidence. A passing local test describes what the checked code did in that test.
+The strongest live evidence is Halden's version switch and the Pantry release trail. Pantry resolution and availability remain unproven. This repository includes later harness fixes alongside earlier run evidence. A passing local test describes what the checked code did in that test.
 
 | Claim | Where to verify | Scope and remaining gap |
 |---|---|---|
+| An accepted Pantry ticket keeps its policy and release on restart and replay. | [Queue](src/forgeflow/larkspur/queue.py), [binding](src/forgeflow/larkspur/binding.py), [restart test](tests/test_release_binding.py) | Offline comparison of a €37.50 claim under two limits. Legacy jobs lack this binding. |
+| The gate probes enabled changes twice and blocks unsafe swap or cutoff behavior. | [Gate](src/forgeflow/sim/release_gate.py), [probes](src/forgeflow/sim/schedule_checks.py), [fault tests](tests/test_release_binding.py) | Tests use a fixed Dublin winter cutoff and synthetic orders. |
+| The Pantry review files reproduce the retained decisions and link each build to its receipt. | [Reconstruction](scripts/trace_releases.py), [Pantry 4](conversations/pantry-4.json), [Pantry 5](conversations/pantry-5.json), [Pantry 6](conversations/pantry-6.json) | The original page contents and historical GitHub issue links are absent. |
 | The harness accepts orders, reads policies and records staff answers. | [Intake](src/forgeflow/sim/factory.py), [interviews](conversations/interviews.csv), [defaults](conversations/README.md), [topic decisions](conversations/decisions.csv) | Halden 3 and Pantry 4–6 have recorded answers. Pantry 1 has 44 unconfirmed questions. Some replies did not answer the question. A draft cannot authorize a payment. |
 | Pantry creates versioned local Git products. | [Generator](src/forgeflow/larkspur/generate.py), [release register](RELEASES.md), [build tests](tests/test_phase10.py) | The historical local product objects are absent from this public snapshot. Halden used prewritten versions. |
 | The Phase 18 operator transcript reports a bot-owned issue and commit for each of two synthetic products. | [Terminal excerpt and private references](verification/phase18.md), [rehearsal](scripts/forgeflow_phase18.py), [archive client](src/forgeflow/sim/product_repo.py), [mock tests](tests/test_phase17.py) | The helper checked attribution, source bytes and replay consistency. Independent inspection requires private access. The seven exported runs predate this test. |
@@ -33,7 +36,7 @@ The [four new map entries with tests](verification/phase21.md) check safeguards 
 
 ### Traffic and cost
 
-- The [queue](src/forgeflow/larkspur/queue.py) does not pin a version at intake. A deferred acknowledgment and later execution can straddle a change. [Dispatch and publication](src/forgeflow/sim/factory.py) can delay traffic during builds. The [release register](RELEASES.md) shows no live Pantry switch with which to assess this risk.
+- The historical export predates the [queue binding](src/forgeflow/larkspur/binding.py). [Dispatch and publication](src/forgeflow/sim/factory.py) can delay traffic during builds. The [release register](RELEASES.md) shows no live Pantry switch with which to assess this risk.
 - In [requests](deliveries/requests.csv), all 23 replays lack elapsed time and all 53 failures lack elapsed time and version. The 224 queue entries in [stage totals](ledger/totals.csv) are separate from deliveries. Halden 3 has no retained delivery for TK-122 or TK-130. Of its 38 [final rows](ledger/stages.csv), 19 have no request ID, including 18 of the 25 solved states. These [counts](tests/test_phase21.py) cannot support a full ticket-by-ticket attribution. [Results](RESULTS.md) details the service errors and Pantry recovery.
 - [Run totals](ledger/runs.csv) price only the nine Pantry reviews. Halden prices, full costs per accepted change and delivery, and Pantry 5 validation-to-release time remain unknown. The [paired comparison](verification/evidence-check.txt) measures receipt latency. It cannot isolate the benefit of the routing change.
 

@@ -41,11 +41,13 @@ class Desk:
 
     terms = {}
 
-    def __init__(self, svc: Services, policy: Policy, lock: asyncio.Lock):
+    def __init__(self, svc: Services, policy: Policy, lock: asyncio.Lock, *, pin=None):
         if svc.role != "rehearsal":
             if not isinstance(svc, PantryServices):
                 raise Fault("larkspur_release_blocked")
-            live = svc.journal.get(svc.run, "pantry_route", "active", {})
+            from .binding import snapshot
+            live = (snapshot(svc.journal, svc.run, pin) if pin else
+                    svc.journal.get(svc.run, "pantry_route", "active", {}))
             if live.get("policy_hash") != fingerprint(policy.model_dump()):
                 raise Fault("unverified_pantry_route")
         self.svc, self.policy, self.lock = svc, policy, lock

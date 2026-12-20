@@ -19,13 +19,14 @@ from .verification import verify_benefit
 class Shift:
     """Serialize writes and callback transitions while allowing concurrent reads."""
 
-    def __init__(self, svc: Services):
+    def __init__(self, svc: Services, *, pin=None):
+        self.pin = pin
         self.svc = svc
         self.run = svc.run
         self.db = svc.journal
 
     def version(self, when: datetime) -> str:
-        change = self.db.get(self.run, "policy", "effective")
+        change = self.pin["effective"] if self.pin else self.db.get(self.run, "policy", "effective")
         return "v2" if change and when >= clock(change) else "v1"
 
     def save(self, case):

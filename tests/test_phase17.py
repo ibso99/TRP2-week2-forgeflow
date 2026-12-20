@@ -72,6 +72,13 @@ class ProductChecks(unittest.IsolatedAsyncioTestCase):
         with self.assertRaisesRegex(Fault, "product_file_conflict"):
             await self.archive(source="changed")
 
+    async def test_existing_issue_must_still_link_the_checked_source(self):
+        await self.archive()
+        self.issue["body"] = self.issue["body"].replace("a"*40, "c"*40)
+        with self.assertRaisesRegex(Fault, "product_issue_conflict"):
+            await self.archive()
+        self.assertEqual(self.writes, ["POST", "POST", "PUT"])
+
     async def test_wrong_bot_stops_before_creation(self):
         self.user["login"] = "different"
         with self.assertRaisesRegex(Fault, "wrong_bot_identity"):

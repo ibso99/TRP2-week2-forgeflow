@@ -194,17 +194,19 @@ class Pantry:
                 db.put(run, "pantry_request", item, digest)
 
     @staticmethod
-    def desk(svc):
-        route = svc.journal.get(svc.run, "pantry_route", "active")
+    def desk(svc, pin=None):
+        from .binding import snapshot
+        route = (snapshot(svc.journal, svc.run, pin) if pin else
+                 svc.journal.get(svc.run, "pantry_route", "active"))
         if not route or not route["candidate"]["synthetic"]:
             raise Fault("no_verified_route")
         policy = Policy.model_validate(route["policy"])
         # The Factory serializes callbacks and deliveries. Desk gets a separate local lock.
-        return Desk(PantryServices(svc), policy, asyncio.Lock())
+        return Desk(PantryServices(svc), policy, asyncio.Lock(), pin=pin)
 
-    async def handle(self, svc, args, lock):
+    async def handle(self, svc, args, lock, *, pin=None):
         async with lock:
-            desk = self.desk(svc)
+            desk = self.desk(svc, pin=pin) if pin else self.desk(svc)
             kind, payload = args["kind"], args["payload"]
             if kind in EVENTS:
                 state = await accept_event(desk, kind, payload)

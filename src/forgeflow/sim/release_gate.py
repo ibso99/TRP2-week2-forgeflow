@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from ..larkspur.rules import Balance, Order, Policy, Request, compensation
 from .gateway import Fault
 from .verification import check_release
+from .schedule_checks import check_schedule
 
 
 def check_money(policy):
@@ -48,8 +49,11 @@ def examine(mode, db, run, build):
         if not controls.get("verified") or not enabled:
             raise Fault("no_verified_actions")
         checks.append("verified_permissions")
+        policy = Policy.model_validate(stage["policy"])
+        for _ in range(2):
+            actions = check_schedule(policy, enabled)
+        checks.extend(f"schedule_{action}_twice" for action in actions)
         if enabled.intersection({"missing", "spoiled"}):
-            policy = Policy.model_validate(stage["policy"])
             if any(getattr(policy, a) == "review" for a in enabled & {"missing", "spoiled"}):
                 raise Fault("unverified_claim_settings")
             for _ in range(2):

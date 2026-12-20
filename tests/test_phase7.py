@@ -74,6 +74,26 @@ class Offline(unittest.IsolatedAsyncioTestCase):
         self.assertIn("matching_delivery", timeline)
         self.assertNotIn("live-only-token", timeline)
 
+    async def test_retry_after_change_keeps_original_policy_clock(self):
+        from forgeflow.sim.journal import key
+        from forgeflow.sim.shift import Shift
+        from forgeflow.sim.intake import clock
+
+        self.svc.call.side_effect = [{"version": "1.0.0"}, {"version": "1.1.0"}]
+        await self.submit()
+        args = delivery("T", "O")
+        self.app.adapter.handle.side_effect = [Fault("timeout"), ("handled", "ok")]
+        with self.assertRaisesRegex(Fault, "timeout"):
+            await self.app.deliver(args)
+        await self.submit(True)
+        self.assertEqual(self.app.version, "1.1.0")
+        again = dict(args, request_id="second")
+        self.assertEqual((await self.app.deliver(again))["served_by_version"], "1.0.0")
+        pin = self.db.get("shift", "delivery_pin", key("shift", args["product_id"], "second"))
+        now = clock("2026-12-31T12:00:00Z")
+        self.assertEqual(Shift(self.svc, pin=pin).version(now), "v1")
+        self.assertEqual(Shift(self.svc).version(now), "v2")
+
     async def test_unreachable_before_send_never_activates(self):
         @asynccontextmanager
         async def broken(*args):

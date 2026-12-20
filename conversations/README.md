@@ -4,6 +4,10 @@ The [interview table](interviews.csv) contains 23 recorded Halden exchanges, 25 
 
 The [decision table](decisions.csv) covers 44 topics per Pantry mold. Runs 4 and 5 each have eight reported topics and 36 unknowns. Run 6 has nine reported topics and 35 unknowns. A reported topic means a contact replied. The compiler still checks whether the answer supports the proposed rule and considers other replies and policy pages.
 
+## Review a specific decision
+
+[Pantry 4](pantry-4.json), [Pantry 5](pantry-5.json) and [Pantry 6](pantry-6.json) place the retained questions, answers, parsed values, 44 topic decisions and default next to each release. These files reconstruct the interview portion of each mold with the current compiler. They omit unavailable page text, staff identities and original draft fingerprints. The [verification script](../scripts/trace_releases.py) checks the decisions against their exported sources. See the [approval and invoice examples](../verification/release-review.md).
+
 ## What the interviews established
 
 | Source | Reported rule | Limit on interpretation |

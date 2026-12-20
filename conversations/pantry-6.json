@@ -1,0 +1,623 @@
+{
+  "scope": "Historical release and review-only reconstruction from retained interviews. Original page text and original full draft are unavailable. Do not deploy.",
+  "release": {
+    "label": "pantry-6",
+    "run": "01a28f6a-7519-749c-a25a-4db95c267241",
+    "seq": "4473",
+    "at_utc": "2026-12-19T17:48:28.371096+00:00",
+    "product": "larkspur-order-1",
+    "order": "larkspur-order-1",
+    "operation": "mark_build_complete",
+    "version": "1.0.0",
+    "commit": "84b6408846a49189a743be9a7cf1dbb4b28bae21",
+    "proof": "matching_delivery",
+    "virtual_now": "2026-03-08T18:00:00Z"
+  },
+  "archive": {
+    "issue": null,
+    "bot": null,
+    "reason": "No product archive event in this export."
+  },
+  "review": {
+    "model_calls": [
+      {
+        "seq": "4463",
+        "model": "openai/gpt-oss-120b",
+        "tokens": "467",
+        "cost_usd": "0.00006849"
+      },
+      {
+        "seq": "4464",
+        "model": "openai/gpt-oss-120b",
+        "tokens": "857",
+        "cost_usd": "0.00008085"
+      },
+      {
+        "seq": "4465",
+        "model": "openai/gpt-oss-120b",
+        "tokens": "967",
+        "cost_usd": "0.00009955"
+      }
+    ],
+    "observed_usd": "0.00024889",
+    "requirements_seq": "4466",
+    "disputed": [],
+    "enabled": [
+      "address",
+      "missing",
+      "pause",
+      "report",
+      "spoiled",
+      "swap"
+    ],
+    "held_by_model": [
+      "skip"
+    ],
+    "review": {
+      "address": "covered",
+      "missing": "covered",
+      "pause": "covered",
+      "report": "covered",
+      "skip": "conflicting_rule",
+      "spoiled": "covered",
+      "swap": "covered"
+    }
+  },
+  "verification": {
+    "seq": "4467",
+    "checks": [
+      "schema",
+      "git",
+      "policy"
+    ],
+    "commit": "84b6408846a49189a743be9a7cf1dbb4b28bae21",
+    "outside": 34,
+    "synthetic": false,
+    "version": "1.0.0"
+  },
+  "interview_replay": {
+    "questions": [
+      {
+        "id": "Q01",
+        "role": "accounts",
+        "topic": "missing_amount",
+        "question": "How is compensation for a missing item calculated, including caps and rounding? State the remedy, price basis, any conditions and exceptions in one sentence.",
+        "answer": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
+        "status": "answered",
+        "parsed": {
+          "remedy": {
+            "missing": "refund",
+            "spoiled": "credit"
+          }
+        }
+      },
+      {
+        "id": "Q02",
+        "role": "kitchen",
+        "topic": "cutoff",
+        "question": "What is the packing cutoff for each delivery day? Which time zone, and is equality allowed? We read times from kitchen. Say 'Changes allowed [before / up to and including] the packing cutoff' if that describes the rule. State any exceptions.",
+        "answer": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.",
+        "status": "answered",
+        "parsed": {
+          "schedule": {
+            "days": {
+              "2": {
+                "day": 7,
+                "time": "18:00"
+              },
+              "4": {
+                "day": 2,
+                "time": "18:00"
+              },
+              "6": {
+                "day": 4,
+                "time": "18:00"
+              }
+            },
+            "supersedes_hours": 48
+          }
+        }
+      },
+      {
+        "id": "Q03",
+        "role": "office",
+        "topic": "authority",
+        "question": "Who may change an office order? How do we verify the requester and handle mismatches?",
+        "answer": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.",
+        "status": "answered",
+        "parsed": {
+          "office": "office-orders"
+        }
+      },
+      {
+        "id": "Q04",
+        "role": "care",
+        "topic": "reply",
+        "question": "How should we sign replies? State the required sign-off in one short sentence, without an example.",
+        "answer": "Sign replies 'The Larkspur Pantry team' and keep them short and warm.",
+        "status": "answered",
+        "parsed": {
+          "signature": "The Larkspur Pantry team"
+        }
+      },
+      {
+        "id": "Q05",
+        "role": "accounts",
+        "topic": "approval",
+        "question": "Which amounts need approval for refunds and credits? State currency, exact boundary and channel. If identical, use 'Refunds and credits [comparison] €[limit] require approval in #[channel]'. Otherwise state the distinct rules and exceptions.",
+        "answer": "Refunds of €300.00 or more need my approval in #accounts before money moves.",
+        "status": "answered",
+        "parsed": {
+          "approval": {
+            "approval_limit": 30000,
+            "approve_at_limit": true,
+            "accounts": "accounts"
+          }
+        }
+      },
+      {
+        "id": "Q06",
+        "role": "kitchen",
+        "topic": "report_destination",
+        "question": "Where and when do we file the report and who else needs a message?",
+        "answer": "Every Monday 09:00 Irish time file last week's packing report with kitchen_file_packing_report: skips, pauses and swaps per delivery day.",
+        "status": "answered",
+        "parsed": {
+          "report": "previous_week"
+        }
+      },
+      {
+        "id": "Q07",
+        "role": "care",
+        "topic": "duplicates",
+        "question": "How do we identify duplicate tickets, choose the primary ticket and merge them?",
+        "answer": "Customers often complain twice about the same box. Merge the second ticket into the first and act once.",
+        "status": "answered",
+        "parsed": {
+          "duplicates": true
+        }
+      },
+      {
+        "id": "Q08",
+        "role": "kitchen",
+        "topic": "allergens",
+        "question": "How must we check allergens and dietary restrictions before any meal swap?",
+        "answer": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.",
+        "status": "answered",
+        "parsed": {
+          "allergens": true
+        }
+      },
+      {
+        "id": "Q09",
+        "role": "accounts",
+        "topic": "amount_basis",
+        "question": "How do delivery fees, discounts and multiple affected meals affect compensation? Is there an exact EUR price per meal for missing or spoiled meals? If fixed, state 'Each meal costs €X.XX' with the actual price. If it varies or cannot be verified please say so.",
+        "answer": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
+        "status": "answered",
+        "parsed": {
+          "remedy": {
+            "missing": "refund",
+            "spoiled": "credit"
+          }
+        }
+      }
+    ],
+    "defaults": [
+      {
+        "default": true,
+        "action": "hold_for_review",
+        "reason": "Unverified requirements cannot authorize a change, payment or food substitution."
+      }
+    ],
+    "decisions": [
+      {
+        "topic": "identity",
+        "role": "care",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "duplicates",
+        "role": "care",
+        "status": "reported",
+        "statement": "Customers often complain twice about the same box. Merge the second ticket into the first and act once.",
+        "reason": "The care contact answered this specific question.",
+        "sources": [
+          "Q07"
+        ]
+      },
+      {
+        "topic": "claims",
+        "role": "care",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "status",
+        "role": "care",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "reply",
+        "role": "care",
+        "status": "reported",
+        "statement": "Sign replies 'The Larkspur Pantry team' and keep them short and warm.",
+        "reason": "The care contact answered this specific question.",
+        "sources": [
+          "Q04"
+        ]
+      },
+      {
+        "topic": "escalation",
+        "role": "care",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "missing_info",
+        "role": "care",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "multiple",
+        "role": "care",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "complaint_time",
+        "role": "care",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "security",
+        "role": "care",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "success",
+        "role": "care",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "cutoff",
+        "role": "kitchen",
+        "status": "reported",
+        "statement": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date.",
+        "reason": "The kitchen contact answered this specific question.",
+        "sources": [
+          "Q02"
+        ]
+      },
+      {
+        "topic": "allergens",
+        "role": "kitchen",
+        "status": "reported",
+        "statement": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.",
+        "reason": "The kitchen contact answered this specific question.",
+        "sources": [
+          "Q08"
+        ]
+      },
+      {
+        "topic": "report",
+        "role": "kitchen",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "skip",
+        "role": "kitchen",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "pause",
+        "role": "kitchen",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "cancel",
+        "role": "kitchen",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "address",
+        "role": "kitchen",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "swap",
+        "role": "kitchen",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "food_safety",
+        "role": "kitchen",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "report_scope",
+        "role": "kitchen",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "report_destination",
+        "role": "kitchen",
+        "status": "reported",
+        "statement": "Every Monday 09:00 Irish time file last week's packing report with kitchen_file_packing_report: skips, pauses and swaps per delivery day.",
+        "reason": "The kitchen contact answered this specific question.",
+        "sources": [
+          "Q06"
+        ]
+      },
+      {
+        "topic": "late_change",
+        "role": "kitchen",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "notifications",
+        "role": "kitchen",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "approval",
+        "role": "accounts",
+        "status": "reported",
+        "statement": "Refunds of €300.00 or more need my approval in #accounts before money moves.",
+        "reason": "The accounts contact answered this specific question.",
+        "sources": [
+          "Q05"
+        ]
+      },
+      {
+        "topic": "missing_amount",
+        "role": "accounts",
+        "status": "reported",
+        "statement": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
+        "reason": "The accounts contact answered this specific question.",
+        "sources": [
+          "Q01"
+        ]
+      },
+      {
+        "topic": "spoiled_amount",
+        "role": "accounts",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "balance",
+        "role": "accounts",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "credit",
+        "role": "accounts",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "settlement",
+        "role": "accounts",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "declined",
+        "role": "accounts",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "invoice",
+        "role": "accounts",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "subscription_money",
+        "role": "accounts",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "amount_basis",
+        "role": "accounts",
+        "status": "reported",
+        "statement": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
+        "reason": "The accounts contact answered this specific question.",
+        "sources": [
+          "Q09"
+        ]
+      },
+      {
+        "topic": "approval_request",
+        "role": "accounts",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "authority",
+        "role": "office",
+        "status": "reported",
+        "statement": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.",
+        "reason": "The office contact answered this specific question.",
+        "sources": [
+          "Q03"
+        ]
+      },
+      {
+        "topic": "office_billing",
+        "role": "office",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "office_cutoff",
+        "role": "office",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "office_notify",
+        "role": "office",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "office_subscription",
+        "role": "office",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "office_swap",
+        "role": "office",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "office_address",
+        "role": "office",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "office_report",
+        "role": "office",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      },
+      {
+        "topic": "office_reply",
+        "role": "office",
+        "status": "unknown",
+        "statement": null,
+        "reason": "No clear reply.",
+        "sources": []
+      }
+    ],
+    "unresolved": [
+      "identity",
+      "claims",
+      "status",
+      "escalation",
+      "missing_info",
+      "multiple",
+      "complaint_time",
+      "security",
+      "success",
+      "report",
+      "skip",
+      "pause",
+      "cancel",
+      "address",
+      "swap",
+      "food_safety",
+      "report_scope",
+      "late_change",
+      "notifications",
+      "spoiled_amount",
+      "balance",
+      "credit",
+      "settlement",
+      "declined",
+      "invoice",
+      "subscription_money",
+      "approval_request",
+      "office_billing",
+      "office_cutoff",
+      "office_notify",
+      "office_subscription",
+      "office_swap",
+      "office_address",
+      "office_report",
+      "office_reply"
+    ]
+  }
+}

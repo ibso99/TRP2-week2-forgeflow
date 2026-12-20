@@ -359,7 +359,10 @@ class Harness:
                 return await self._deliver(args)
             except Exception as exc:
                 if self.run:
-                    self.db.log(self.run, "delivery_failure", code=short_error(exc))
+                    rid = key(self.run, args["product_id"], args["request_id"])
+                    pin = self.db.get(self.run, "delivery_pin", rid, {})
+                    self.db.log(self.run, "delivery_failure", code=short_error(exc),
+                                version=pin.get("version", ""))
                 raise
 
     async def resume_close(self, args):
@@ -370,39 +373,66 @@ class Harness:
             await self.adapter.resume(self.db, self.run, args["payload"]["ticket_id"],
                                       lambda: self.services(self.world, self.run, "app"))
 
+    def delivery_pin(self, run, rid, args, *, queued):
+        """Bind the first accepted attempt before opening a service connection."""
+        if not self.world or args["product_id"] != self.product:
+            return None
+        self.validate_delivery_run(args)
+        work = self.adapter.identity(args)
+        if self.mode == "larkspur":
+            from ..larkspur.binding import bind
+            if not queued:
+                self.adapter.validate_delivery(self.db, run, rid, args)
+            elif (self.db.get(run, "queue_digest", rid) != key(args)
+                  or not args.get("pin") or args["pin"] != self.db.get(run, "delivery_pin", rid)):
+                raise Fault("changed_queued_request")
+            with self.db.transaction():
+                return bind(self.db, run, rid, work, self.version)
+        with self.db.transaction():
+            pin = self.db.get(run, "delivery_pin", rid)
+            if work:
+                pin = pin or self.db.get(run, "work_pin", work)
+            if not pin:
+                prior = self.db.get(run, "first_delivery", work, {}) if work else {}
+                version = prior.get("served_by_version", self.version)
+                pin = dict(version=version, commit=self.db.get(run, "release_commit", version, self.commit),
+                           effective=self.db.get(run, "policy", "effective"))
+            self.db.put(run, "delivery_pin", rid, pin)
+            if work:
+                self.db.put(run, "work_pin", work, pin)
+        return pin
+
     async def _deliver(self, args, *, service=None):
         if not self.run or self.mode not in {"halden", "larkspur"}:
             return await self._execute(args, service=service)
         run = self.run
-        commit = self.db.get(run, "release_commit", self.version, self.commit)
+        rid = key(run, args["product_id"], args["request_id"])
+        pin = self.delivery_pin(run, rid, args, queued=service is not None)
+        version = pin["version"] if pin else self.version
+        commit = pin["commit"] if pin else self.commit
         with measured(self.db, run, self.product, "serve", commit,
                       request_id=args["request_id"]) as record:
-            result = await self._execute(args, service=service)
+            record.update(version=version)
+            result = await self._execute(args, service=service, pin=pin)
             version = result.get("served_by_version")
             record.update(version=version, status=result.get("status"),
                           commit=self.db.get(run, "release_commit", version, commit))
             return result
 
-    async def _execute(self, args, *, service=None):
+    async def _execute(self, args, *, service=None, pin=None):
         request, pid = args["request_id"], args["product_id"]
         self.validate_delivery_run(args)
         scope = self.scope if self.mode == "check" else (self.run or self.scope)
         rid = key(scope, pid, request)
-        if self.mode == "larkspur":
-            if not self.world or pid != self.product:
-                return {"request_id": request, "status": "rejected", "summary": "Unknown product"}
-            if service is None:
-                self.adapter.validate_delivery(self.db, self.run, rid, args)
-            elif self.db.get(self.run, "queue_digest", rid) != key(args):
-                raise Fault("changed_queued_request")
+        if self.mode != "check" and (not self.world or pid != self.product):
+            return {"request_id": request, "status": "rejected", "summary": "Unknown product"}
         cached = self.db.get(self.scope, "deliveries", rid)
         if cached:
             await self.resume_close(args)
             return cached
         start = monotonic()
-        version = self.version
-        if self.mode != "check" and (not self.world or pid != self.product):
-            return {"request_id": request, "status": "rejected", "summary": "Unknown product"}
+        version = pin["version"] if pin else self.version
+        options = {"pin": pin} if pin else {}
         work = self.adapter.identity(args) if self.adapter.live else None
         if work:
             previous = self.db.get(self.run, "first_delivery", work)
@@ -416,10 +446,10 @@ class Harness:
         if not self.adapter.live:
             state, summary = "handled", "Diagnostic receipt only"
         elif service is not None:
-            state, summary = await self.adapter.handle(service, args, self.lock)
+            state, summary = await self.adapter.handle(service, args, self.lock, **options)
         else:
             async with self.services(self.world, self.run, "app") as svc:
-                state, summary = await self.adapter.handle(svc, args, self.lock)
+                state, summary = await self.adapter.handle(svc, args, self.lock, **options)
         result = {"request_id": request, "status": state,
                   "served_by_version": version, "summary": summary.strip()[:2000]}
         with self.db.transaction():

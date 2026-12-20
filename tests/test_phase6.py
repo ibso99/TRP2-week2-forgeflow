@@ -226,7 +226,9 @@ class Run3Tests(unittest.IsolatedAsyncioTestCase):
                 await app.dispatch(dict(tool="deliver", args=delivery("T", "O", NOW)))
         folder = export_run(self.db, "shift")
         report = json.loads((folder / "summary.json").read_text())
-        self.assertEqual(report["failures"], [{"request_id": "T", "ticket": "T", "code": "unavailable"}])
+        self.assertEqual(report["failures"], [
+            {"request_id": "T", "ticket": "T", "code": "unavailable", "version": "1.0.0"}
+        ])
         self.assertEqual(report["tickets"], 0)
         self.assertNotIn("Returning a jacket", (folder / "timeline.jsonl").read_text())
 

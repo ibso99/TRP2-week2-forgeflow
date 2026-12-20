@@ -75,11 +75,14 @@ class ProductBot:
                     break
             else:
                 raise Fault("bot_issue_list_incomplete")
+            body = f"Run {run}\nVersion {version}\nLocal source {revision}"
             if issue is None:
-                issue = await call("POST", path + "/issues", json={
-                    "title": title, "body": f"Run {run}\nVersion {version}\nLocal source {revision}",
-                })
-            number = int(issue["number"])
+                issue = await call("POST", path + "/issues", json={"title": title, "body": body})
+            number = issue.get("number")
+            if (issue.get("user", {}).get("id") != user["id"] or issue.get("title") != title
+                    or issue.get("body") != body or "pull_request" in issue
+                    or type(number) is not int or number < 1):
+                raise Fault("product_issue_conflict")
             msg = f"Build {name} {version} for run {run} (#{number})\n\nSource {revision}"
             target = path + "/contents/" + file
             current = await call("GET", target, missing=True)
